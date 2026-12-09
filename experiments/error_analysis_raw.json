@@ -1,0 +1,2483 @@
+{
+  "secom": {
+    "per_model": {
+      "logistic_regression": {
+        "threshold": 0.8447833074310213,
+        "n_test": 314,
+        "n_test_fail": 17,
+        "records": [
+          {
+            "run_id": 1254,
+            "timestamp": "2008-10-02 21:32:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.5805,
+            "threshold": 0.8448,
+            "margin": 0.2643,
+            "missing_cells": 12,
+            "test_time_fraction": 0.0032
+          },
+          {
+            "run_id": 1276,
+            "timestamp": "2008-10-03 20:11:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.9656,
+            "threshold": 0.8448,
+            "margin": 0.1208,
+            "missing_cells": 28,
+            "test_time_fraction": 0.0735
+          },
+          {
+            "run_id": 1292,
+            "timestamp": "2008-10-04 15:16:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.9604,
+            "threshold": 0.8448,
+            "margin": 0.1157,
+            "missing_cells": 16,
+            "test_time_fraction": 0.1246
+          },
+          {
+            "run_id": 1302,
+            "timestamp": "2008-10-04 23:18:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.112,
+            "threshold": 0.8448,
+            "margin": 0.7327,
+            "missing_cells": 16,
+            "test_time_fraction": 0.1565
+          },
+          {
+            "run_id": 1303,
+            "timestamp": "2008-10-05 00:33:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.103,
+            "threshold": 0.8448,
+            "margin": 0.7418,
+            "missing_cells": 16,
+            "test_time_fraction": 0.1597
+          },
+          {
+            "run_id": 1324,
+            "timestamp": "2008-10-05 15:30:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.2012,
+            "threshold": 0.8448,
+            "margin": 0.6436,
+            "missing_cells": 16,
+            "test_time_fraction": 0.2268
+          },
+          {
+            "run_id": 1325,
+            "timestamp": "2008-10-05 15:35:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.0581,
+            "threshold": 0.8448,
+            "margin": 0.7867,
+            "missing_cells": 20,
+            "test_time_fraction": 0.23
+          },
+          {
+            "run_id": 1327,
+            "timestamp": "2008-10-05 16:37:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.4058,
+            "threshold": 0.8448,
+            "margin": 0.439,
+            "missing_cells": 16,
+            "test_time_fraction": 0.2364
+          },
+          {
+            "run_id": 1328,
+            "timestamp": "2008-10-05 16:49:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.4159,
+            "threshold": 0.8448,
+            "margin": 0.4289,
+            "missing_cells": 20,
+            "test_time_fraction": 0.2396
+          },
+          {
+            "run_id": 1329,
+            "timestamp": "2008-10-05 18:46:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.1702,
+            "threshold": 0.8448,
+            "margin": 0.6746,
+            "missing_cells": 16,
+            "test_time_fraction": 0.2428
+          },
+          {
+            "run_id": 1342,
+            "timestamp": "2008-10-06 03:50:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.0597,
+            "threshold": 0.8448,
+            "margin": 0.7851,
+            "missing_cells": 20,
+            "test_time_fraction": 0.2843
+          },
+          {
+            "run_id": 1343,
+            "timestamp": "2008-10-06 03:57:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.2656,
+            "threshold": 0.8448,
+            "margin": 0.5792,
+            "missing_cells": 20,
+            "test_time_fraction": 0.2875
+          },
+          {
+            "run_id": 1346,
+            "timestamp": "2008-10-06 05:24:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.8773,
+            "threshold": 0.8448,
+            "margin": 0.0325,
+            "missing_cells": 20,
+            "test_time_fraction": 0.2971
+          },
+          {
+            "run_id": 1363,
+            "timestamp": "2008-10-06 13:38:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.843,
+            "threshold": 0.8448,
+            "margin": 0.0018,
+            "missing_cells": 16,
+            "test_time_fraction": 0.3514
+          },
+          {
+            "run_id": 1364,
+            "timestamp": "2008-10-06 13:55:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.3602,
+            "threshold": 0.8448,
+            "margin": 0.4845,
+            "missing_cells": 20,
+            "test_time_fraction": 0.3546
+          },
+          {
+            "run_id": 1365,
+            "timestamp": "2008-10-06 15:00:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.5338,
+            "threshold": 0.8448,
+            "margin": 0.3109,
+            "missing_cells": 12,
+            "test_time_fraction": 0.3578
+          },
+          {
+            "run_id": 1438,
+            "timestamp": "2008-10-09 04:34:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.0001,
+            "threshold": 0.8448,
+            "margin": 0.8447,
+            "missing_cells": 16,
+            "test_time_fraction": 0.5911
+          },
+          {
+            "run_id": 1443,
+            "timestamp": "2008-10-09 15:55:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.0548,
+            "threshold": 0.8448,
+            "margin": 0.79,
+            "missing_cells": 24,
+            "test_time_fraction": 0.607
+          },
+          {
+            "run_id": 1458,
+            "timestamp": "2008-10-11 07:39:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.9989,
+            "threshold": 0.8448,
+            "margin": 0.1541,
+            "missing_cells": 28,
+            "test_time_fraction": 0.655
+          },
+          {
+            "run_id": 1519,
+            "timestamp": "2008-10-15 02:42:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.7109,
+            "threshold": 0.8448,
+            "margin": 0.1339,
+            "missing_cells": 20,
+            "test_time_fraction": 0.8498
+          },
+          {
+            "run_id": 1525,
+            "timestamp": "2008-10-15 07:36:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.8678,
+            "threshold": 0.8448,
+            "margin": 0.023,
+            "missing_cells": 16,
+            "test_time_fraction": 0.869
+          }
+        ],
+        "groups": [
+          [
+            "missed_fail",
+            16
+          ],
+          [
+            "confident_error",
+            13
+          ],
+          [
+            "false_alarm",
+            5
+          ],
+          [
+            "borderline_score",
+            3
+          ],
+          [
+            "high_missingness",
+            3
+          ],
+          [
+            "late_in_test_period",
+            2
+          ],
+          [
+            "other",
+            2
+          ]
+        ]
+      },
+      "random_forest": {
+        "threshold": 0.19,
+        "n_test": 314,
+        "n_test_fail": 17,
+        "records": [
+          {
+            "run_id": 1254,
+            "timestamp": "2008-10-02 21:32:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.1267,
+            "threshold": 0.19,
+            "margin": 0.0633,
+            "missing_cells": 12,
+            "test_time_fraction": 0.0032
+          },
+          {
+            "run_id": 1267,
+            "timestamp": "2008-10-03 05:45:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2067,
+            "threshold": 0.19,
+            "margin": 0.0167,
+            "missing_cells": 8,
+            "test_time_fraction": 0.0447
+          },
+          {
+            "run_id": 1274,
+            "timestamp": "2008-10-03 19:23:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.23,
+            "threshold": 0.19,
+            "margin": 0.04,
+            "missing_cells": 32,
+            "test_time_fraction": 0.0671
+          },
+          {
+            "run_id": 1277,
+            "timestamp": "2008-10-03 20:26:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2033,
+            "threshold": 0.19,
+            "margin": 0.0133,
+            "missing_cells": 24,
+            "test_time_fraction": 0.0767
+          },
+          {
+            "run_id": 1280,
+            "timestamp": "2008-10-03 21:15:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.22,
+            "threshold": 0.19,
+            "margin": 0.03,
+            "missing_cells": 20,
+            "test_time_fraction": 0.0863
+          },
+          {
+            "run_id": 1283,
+            "timestamp": "2008-10-03 22:53:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2167,
+            "threshold": 0.19,
+            "margin": 0.0267,
+            "missing_cells": 20,
+            "test_time_fraction": 0.0958
+          },
+          {
+            "run_id": 1285,
+            "timestamp": "2008-10-04 00:58:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2133,
+            "threshold": 0.19,
+            "margin": 0.0233,
+            "missing_cells": 20,
+            "test_time_fraction": 0.1022
+          },
+          {
+            "run_id": 1292,
+            "timestamp": "2008-10-04 15:16:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.23,
+            "threshold": 0.19,
+            "margin": 0.04,
+            "missing_cells": 16,
+            "test_time_fraction": 0.1246
+          },
+          {
+            "run_id": 1302,
+            "timestamp": "2008-10-04 23:18:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.0867,
+            "threshold": 0.19,
+            "margin": 0.1033,
+            "missing_cells": 16,
+            "test_time_fraction": 0.1565
+          },
+          {
+            "run_id": 1303,
+            "timestamp": "2008-10-05 00:33:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.1533,
+            "threshold": 0.19,
+            "margin": 0.0367,
+            "missing_cells": 16,
+            "test_time_fraction": 0.1597
+          },
+          {
+            "run_id": 1306,
+            "timestamp": "2008-10-05 04:01:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.1967,
+            "threshold": 0.19,
+            "margin": 0.0067,
+            "missing_cells": 12,
+            "test_time_fraction": 0.1693
+          },
+          {
+            "run_id": 1307,
+            "timestamp": "2008-10-05 04:20:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2133,
+            "threshold": 0.19,
+            "margin": 0.0233,
+            "missing_cells": 8,
+            "test_time_fraction": 0.1725
+          },
+          {
+            "run_id": 1316,
+            "timestamp": "2008-10-05 10:00:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.21,
+            "threshold": 0.19,
+            "margin": 0.02,
+            "missing_cells": 28,
+            "test_time_fraction": 0.2013
+          },
+          {
+            "run_id": 1324,
+            "timestamp": "2008-10-05 15:30:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.1733,
+            "threshold": 0.19,
+            "margin": 0.0167,
+            "missing_cells": 16,
+            "test_time_fraction": 0.2268
+          },
+          {
+            "run_id": 1325,
+            "timestamp": "2008-10-05 15:35:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.0967,
+            "threshold": 0.19,
+            "margin": 0.0933,
+            "missing_cells": 20,
+            "test_time_fraction": 0.23
+          },
+          {
+            "run_id": 1326,
+            "timestamp": "2008-10-05 16:15:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.34,
+            "threshold": 0.19,
+            "margin": 0.15,
+            "missing_cells": 8,
+            "test_time_fraction": 0.2332
+          },
+          {
+            "run_id": 1327,
+            "timestamp": "2008-10-05 16:37:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.1033,
+            "threshold": 0.19,
+            "margin": 0.0867,
+            "missing_cells": 16,
+            "test_time_fraction": 0.2364
+          },
+          {
+            "run_id": 1329,
+            "timestamp": "2008-10-05 18:46:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.1,
+            "threshold": 0.19,
+            "margin": 0.09,
+            "missing_cells": 16,
+            "test_time_fraction": 0.2428
+          },
+          {
+            "run_id": 1333,
+            "timestamp": "2008-10-05 20:30:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.29,
+            "threshold": 0.19,
+            "margin": 0.1,
+            "missing_cells": 24,
+            "test_time_fraction": 0.2556
+          },
+          {
+            "run_id": 1342,
+            "timestamp": "2008-10-06 03:50:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.0933,
+            "threshold": 0.19,
+            "margin": 0.0967,
+            "missing_cells": 20,
+            "test_time_fraction": 0.2843
+          },
+          {
+            "run_id": 1343,
+            "timestamp": "2008-10-06 03:57:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.12,
+            "threshold": 0.19,
+            "margin": 0.07,
+            "missing_cells": 20,
+            "test_time_fraction": 0.2875
+          },
+          {
+            "run_id": 1344,
+            "timestamp": "2008-10-06 04:26:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2767,
+            "threshold": 0.19,
+            "margin": 0.0867,
+            "missing_cells": 24,
+            "test_time_fraction": 0.2907
+          },
+          {
+            "run_id": 1361,
+            "timestamp": "2008-10-06 12:42:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2067,
+            "threshold": 0.19,
+            "margin": 0.0167,
+            "missing_cells": 20,
+            "test_time_fraction": 0.345
+          },
+          {
+            "run_id": 1365,
+            "timestamp": "2008-10-06 15:00:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.18,
+            "threshold": 0.19,
+            "margin": 0.01,
+            "missing_cells": 12,
+            "test_time_fraction": 0.3578
+          },
+          {
+            "run_id": 1374,
+            "timestamp": "2008-10-06 18:55:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2467,
+            "threshold": 0.19,
+            "margin": 0.0567,
+            "missing_cells": 28,
+            "test_time_fraction": 0.3866
+          },
+          {
+            "run_id": 1386,
+            "timestamp": "2008-10-07 07:32:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2467,
+            "threshold": 0.19,
+            "margin": 0.0567,
+            "missing_cells": 16,
+            "test_time_fraction": 0.4249
+          },
+          {
+            "run_id": 1397,
+            "timestamp": "2008-10-07 11:16:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2933,
+            "threshold": 0.19,
+            "margin": 0.1033,
+            "missing_cells": 20,
+            "test_time_fraction": 0.4601
+          },
+          {
+            "run_id": 1400,
+            "timestamp": "2008-10-07 13:10:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.1367,
+            "threshold": 0.19,
+            "margin": 0.0533,
+            "missing_cells": 12,
+            "test_time_fraction": 0.4696
+          },
+          {
+            "run_id": 1401,
+            "timestamp": "2008-10-07 13:48:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2033,
+            "threshold": 0.19,
+            "margin": 0.0133,
+            "missing_cells": 20,
+            "test_time_fraction": 0.4728
+          },
+          {
+            "run_id": 1402,
+            "timestamp": "2008-10-07 14:35:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2367,
+            "threshold": 0.19,
+            "margin": 0.0467,
+            "missing_cells": 16,
+            "test_time_fraction": 0.476
+          },
+          {
+            "run_id": 1404,
+            "timestamp": "2008-10-07 17:06:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2033,
+            "threshold": 0.19,
+            "margin": 0.0133,
+            "missing_cells": 12,
+            "test_time_fraction": 0.4824
+          },
+          {
+            "run_id": 1427,
+            "timestamp": "2008-10-08 17:14:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.1933,
+            "threshold": 0.19,
+            "margin": 0.0033,
+            "missing_cells": 20,
+            "test_time_fraction": 0.5559
+          },
+          {
+            "run_id": 1431,
+            "timestamp": "2008-10-08 20:27:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.3,
+            "threshold": 0.19,
+            "margin": 0.11,
+            "missing_cells": 16,
+            "test_time_fraction": 0.5687
+          },
+          {
+            "run_id": 1435,
+            "timestamp": "2008-10-08 23:13:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.1933,
+            "threshold": 0.19,
+            "margin": 0.0033,
+            "missing_cells": 16,
+            "test_time_fraction": 0.5815
+          },
+          {
+            "run_id": 1438,
+            "timestamp": "2008-10-09 04:34:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.1167,
+            "threshold": 0.19,
+            "margin": 0.0733,
+            "missing_cells": 16,
+            "test_time_fraction": 0.5911
+          },
+          {
+            "run_id": 1443,
+            "timestamp": "2008-10-09 15:55:00",
+            "error_type": "missed_fail",
+            "true_label": "fail",
+            "score": 0.0867,
+            "threshold": 0.19,
+            "margin": 0.1033,
+            "missing_cells": 24,
+            "test_time_fraction": 0.607
+          },
+          {
+            "run_id": 1449,
+            "timestamp": "2008-10-10 15:33:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2233,
+            "threshold": 0.19,
+            "margin": 0.0333,
+            "missing_cells": 20,
+            "test_time_fraction": 0.6262
+          },
+          {
+            "run_id": 1458,
+            "timestamp": "2008-10-11 07:39:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.29,
+            "threshold": 0.19,
+            "margin": 0.1,
+            "missing_cells": 28,
+            "test_time_fraction": 0.655
+          },
+          {
+            "run_id": 1487,
+            "timestamp": "2008-10-13 20:10:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2167,
+            "threshold": 0.19,
+            "margin": 0.0267,
+            "missing_cells": 24,
+            "test_time_fraction": 0.7476
+          },
+          {
+            "run_id": 1489,
+            "timestamp": "2008-10-13 20:53:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2267,
+            "threshold": 0.19,
+            "margin": 0.0367,
+            "missing_cells": 16,
+            "test_time_fraction": 0.754
+          },
+          {
+            "run_id": 1513,
+            "timestamp": "2008-10-15 00:47:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.2867,
+            "threshold": 0.19,
+            "margin": 0.0967,
+            "missing_cells": 24,
+            "test_time_fraction": 0.8307
+          },
+          {
+            "run_id": 1555,
+            "timestamp": "2008-10-16 04:50:00",
+            "error_type": "false_alarm",
+            "true_label": "pass",
+            "score": 0.1967,
+            "threshold": 0.19,
+            "margin": 0.0067,
+            "missing_cells": 60,
+            "test_time_fraction": 0.9649
+          }
+        ],
+        "groups": [
+          [
+            "borderline_score",
+            35
+          ],
+          [
+            "false_alarm",
+            29
+          ],
+          [
+            "missed_fail",
+            13
+          ],
+          [
+            "high_missingness",
+            11
+          ],
+          [
+            "other",
+            4
+          ],
+          [
+            "late_in_test_period",
+            3
+          ]
+        ]
+      }
+    },
+    "missing_threshold": 24.0,
+    "n_test": 314
+  },
+  "cmapss": {
+    "records": [
+      {
+        "engine_id": 1,
+        "life_cycles": 31,
+        "true_rul": 112.0,
+        "pred_rul": 122.56,
+        "error": 10.56,
+        "abs_error": 10.56
+      },
+      {
+        "engine_id": 2,
+        "life_cycles": 49,
+        "true_rul": 98.0,
+        "pred_rul": 117.14,
+        "error": 19.14,
+        "abs_error": 19.14
+      },
+      {
+        "engine_id": 3,
+        "life_cycles": 126,
+        "true_rul": 69.0,
+        "pred_rul": 54.52,
+        "error": -14.48,
+        "abs_error": 14.48
+      },
+      {
+        "engine_id": 4,
+        "life_cycles": 106,
+        "true_rul": 82.0,
+        "pred_rul": 106.9,
+        "error": 24.9,
+        "abs_error": 24.9
+      },
+      {
+        "engine_id": 5,
+        "life_cycles": 98,
+        "true_rul": 91.0,
+        "pred_rul": 102.44,
+        "error": 11.44,
+        "abs_error": 11.44
+      },
+      {
+        "engine_id": 6,
+        "life_cycles": 105,
+        "true_rul": 93.0,
+        "pred_rul": 119.82,
+        "error": 26.82,
+        "abs_error": 26.82
+      },
+      {
+        "engine_id": 7,
+        "life_cycles": 160,
+        "true_rul": 91.0,
+        "pred_rul": 96.91,
+        "error": 5.91,
+        "abs_error": 5.91
+      },
+      {
+        "engine_id": 8,
+        "life_cycles": 166,
+        "true_rul": 95.0,
+        "pred_rul": 90.66,
+        "error": -4.34,
+        "abs_error": 4.34
+      },
+      {
+        "engine_id": 9,
+        "life_cycles": 55,
+        "true_rul": 111.0,
+        "pred_rul": 108.37,
+        "error": -2.63,
+        "abs_error": 2.63
+      },
+      {
+        "engine_id": 10,
+        "life_cycles": 192,
+        "true_rul": 96.0,
+        "pred_rul": 86.19,
+        "error": -9.81,
+        "abs_error": 9.81
+      },
+      {
+        "engine_id": 11,
+        "life_cycles": 83,
+        "true_rul": 97.0,
+        "pred_rul": 92.01,
+        "error": -4.99,
+        "abs_error": 4.99
+      },
+      {
+        "engine_id": 12,
+        "life_cycles": 217,
+        "true_rul": 124.0,
+        "pred_rul": 87.1,
+        "error": -36.9,
+        "abs_error": 36.9
+      },
+      {
+        "engine_id": 13,
+        "life_cycles": 195,
+        "true_rul": 95.0,
+        "pred_rul": 97.11,
+        "error": 2.11,
+        "abs_error": 2.11
+      },
+      {
+        "engine_id": 14,
+        "life_cycles": 46,
+        "true_rul": 107.0,
+        "pred_rul": 102.16,
+        "error": -4.84,
+        "abs_error": 4.84
+      },
+      {
+        "engine_id": 15,
+        "life_cycles": 76,
+        "true_rul": 83.0,
+        "pred_rul": 111.73,
+        "error": 28.73,
+        "abs_error": 28.73
+      },
+      {
+        "engine_id": 16,
+        "life_cycles": 113,
+        "true_rul": 84.0,
+        "pred_rul": 105.05,
+        "error": 21.05,
+        "abs_error": 21.05
+      },
+      {
+        "engine_id": 17,
+        "life_cycles": 165,
+        "true_rul": 50.0,
+        "pred_rul": 54.07,
+        "error": 4.07,
+        "abs_error": 4.07
+      },
+      {
+        "engine_id": 18,
+        "life_cycles": 133,
+        "true_rul": 28.0,
+        "pred_rul": 54.68,
+        "error": 26.68,
+        "abs_error": 26.68
+      },
+      {
+        "engine_id": 19,
+        "life_cycles": 135,
+        "true_rul": 87.0,
+        "pred_rul": 102.74,
+        "error": 15.74,
+        "abs_error": 15.74
+      },
+      {
+        "engine_id": 20,
+        "life_cycles": 184,
+        "true_rul": 16.0,
+        "pred_rul": 15.73,
+        "error": -0.27,
+        "abs_error": 0.27
+      },
+      {
+        "engine_id": 21,
+        "life_cycles": 148,
+        "true_rul": 57.0,
+        "pred_rul": 68.26,
+        "error": 11.26,
+        "abs_error": 11.26
+      },
+      {
+        "engine_id": 22,
+        "life_cycles": 39,
+        "true_rul": 111.0,
+        "pred_rul": 119.42,
+        "error": 8.42,
+        "abs_error": 8.42
+      },
+      {
+        "engine_id": 23,
+        "life_cycles": 130,
+        "true_rul": 113.0,
+        "pred_rul": 121.89,
+        "error": 8.89,
+        "abs_error": 8.89
+      },
+      {
+        "engine_id": 24,
+        "life_cycles": 186,
+        "true_rul": 20.0,
+        "pred_rul": 27.84,
+        "error": 7.84,
+        "abs_error": 7.84
+      },
+      {
+        "engine_id": 25,
+        "life_cycles": 48,
+        "true_rul": 145.0,
+        "pred_rul": 110.13,
+        "error": -34.87,
+        "abs_error": 34.87
+      },
+      {
+        "engine_id": 26,
+        "life_cycles": 76,
+        "true_rul": 119.0,
+        "pred_rul": 115.72,
+        "error": -3.28,
+        "abs_error": 3.28
+      },
+      {
+        "engine_id": 27,
+        "life_cycles": 140,
+        "true_rul": 66.0,
+        "pred_rul": 106.14,
+        "error": 40.14,
+        "abs_error": 40.14
+      },
+      {
+        "engine_id": 28,
+        "life_cycles": 158,
+        "true_rul": 97.0,
+        "pred_rul": 100.03,
+        "error": 3.03,
+        "abs_error": 3.03
+      },
+      {
+        "engine_id": 29,
+        "life_cycles": 171,
+        "true_rul": 90.0,
+        "pred_rul": 85.2,
+        "error": -4.8,
+        "abs_error": 4.8
+      },
+      {
+        "engine_id": 30,
+        "life_cycles": 143,
+        "true_rul": 115.0,
+        "pred_rul": 95.81,
+        "error": -19.19,
+        "abs_error": 19.19
+      },
+      {
+        "engine_id": 31,
+        "life_cycles": 196,
+        "true_rul": 8.0,
+        "pred_rul": 11.78,
+        "error": 3.78,
+        "abs_error": 3.78
+      },
+      {
+        "engine_id": 32,
+        "life_cycles": 145,
+        "true_rul": 48.0,
+        "pred_rul": 58.98,
+        "error": 10.98,
+        "abs_error": 10.98
+      },
+      {
+        "engine_id": 33,
+        "life_cycles": 50,
+        "true_rul": 106.0,
+        "pred_rul": 104.84,
+        "error": -1.16,
+        "abs_error": 1.16
+      },
+      {
+        "engine_id": 34,
+        "life_cycles": 203,
+        "true_rul": 7.0,
+        "pred_rul": 7.33,
+        "error": 0.33,
+        "abs_error": 0.33
+      },
+      {
+        "engine_id": 35,
+        "life_cycles": 198,
+        "true_rul": 11.0,
+        "pred_rul": 11.06,
+        "error": 0.06,
+        "abs_error": 0.06
+      },
+      {
+        "engine_id": 36,
+        "life_cycles": 126,
+        "true_rul": 19.0,
+        "pred_rul": 22.17,
+        "error": 3.17,
+        "abs_error": 3.17
+      },
+      {
+        "engine_id": 37,
+        "life_cycles": 121,
+        "true_rul": 21.0,
+        "pred_rul": 44.26,
+        "error": 23.26,
+        "abs_error": 23.26
+      },
+      {
+        "engine_id": 38,
+        "life_cycles": 125,
+        "true_rul": 50.0,
+        "pred_rul": 47.53,
+        "error": -2.47,
+        "abs_error": 2.47
+      },
+      {
+        "engine_id": 39,
+        "life_cycles": 37,
+        "true_rul": 142.0,
+        "pred_rul": 118.43,
+        "error": -23.57,
+        "abs_error": 23.57
+      },
+      {
+        "engine_id": 40,
+        "life_cycles": 133,
+        "true_rul": 28.0,
+        "pred_rul": 34.6,
+        "error": 6.6,
+        "abs_error": 6.6
+      },
+      {
+        "engine_id": 41,
+        "life_cycles": 123,
+        "true_rul": 18.0,
+        "pred_rul": 48.2,
+        "error": 30.2,
+        "abs_error": 30.2
+      },
+      {
+        "engine_id": 42,
+        "life_cycles": 156,
+        "true_rul": 10.0,
+        "pred_rul": 12.94,
+        "error": 2.94,
+        "abs_error": 2.94
+      },
+      {
+        "engine_id": 43,
+        "life_cycles": 172,
+        "true_rul": 59.0,
+        "pred_rul": 94.32,
+        "error": 35.32,
+        "abs_error": 35.32
+      },
+      {
+        "engine_id": 44,
+        "life_cycles": 54,
+        "true_rul": 109.0,
+        "pred_rul": 115.27,
+        "error": 6.27,
+        "abs_error": 6.27
+      },
+      {
+        "engine_id": 45,
+        "life_cycles": 152,
+        "true_rul": 114.0,
+        "pred_rul": 80.7,
+        "error": -33.3,
+        "abs_error": 33.3
+      },
+      {
+        "engine_id": 46,
+        "life_cycles": 146,
+        "true_rul": 47.0,
+        "pred_rul": 48.27,
+        "error": 1.27,
+        "abs_error": 1.27
+      },
+      {
+        "engine_id": 47,
+        "life_cycles": 73,
+        "true_rul": 135.0,
+        "pred_rul": 99.18,
+        "error": -35.82,
+        "abs_error": 35.82
+      },
+      {
+        "engine_id": 48,
+        "life_cycles": 78,
+        "true_rul": 92.0,
+        "pred_rul": 117.42,
+        "error": 25.42,
+        "abs_error": 25.42
+      },
+      {
+        "engine_id": 49,
+        "life_cycles": 303,
+        "true_rul": 21.0,
+        "pred_rul": 18.38,
+        "error": -2.62,
+        "abs_error": 2.62
+      },
+      {
+        "engine_id": 50,
+        "life_cycles": 74,
+        "true_rul": 79.0,
+        "pred_rul": 108.21,
+        "error": 29.21,
+        "abs_error": 29.21
+      },
+      {
+        "engine_id": 51,
+        "life_cycles": 144,
+        "true_rul": 114.0,
+        "pred_rul": 112.4,
+        "error": -1.6,
+        "abs_error": 1.6
+      },
+      {
+        "engine_id": 52,
+        "life_cycles": 189,
+        "true_rul": 29.0,
+        "pred_rul": 35.03,
+        "error": 6.03,
+        "abs_error": 6.03
+      },
+      {
+        "engine_id": 53,
+        "life_cycles": 164,
+        "true_rul": 26.0,
+        "pred_rul": 30.83,
+        "error": 4.83,
+        "abs_error": 4.83
+      },
+      {
+        "engine_id": 54,
+        "life_cycles": 121,
+        "true_rul": 97.0,
+        "pred_rul": 115.53,
+        "error": 18.53,
+        "abs_error": 18.53
+      },
+      {
+        "engine_id": 55,
+        "life_cycles": 113,
+        "true_rul": 137.0,
+        "pred_rul": 101.57,
+        "error": -35.43,
+        "abs_error": 35.43
+      },
+      {
+        "engine_id": 56,
+        "life_cycles": 136,
+        "true_rul": 15.0,
+        "pred_rul": 15.63,
+        "error": 0.63,
+        "abs_error": 0.63
+      },
+      {
+        "engine_id": 57,
+        "life_cycles": 160,
+        "true_rul": 103.0,
+        "pred_rul": 87.06,
+        "error": -15.94,
+        "abs_error": 15.94
+      },
+      {
+        "engine_id": 58,
+        "life_cycles": 176,
+        "true_rul": 37.0,
+        "pred_rul": 49.64,
+        "error": 12.64,
+        "abs_error": 12.64
+      },
+      {
+        "engine_id": 59,
+        "life_cycles": 94,
+        "true_rul": 114.0,
+        "pred_rul": 120.52,
+        "error": 6.52,
+        "abs_error": 6.52
+      },
+      {
+        "engine_id": 60,
+        "life_cycles": 147,
+        "true_rul": 100.0,
+        "pred_rul": 109.63,
+        "error": 9.63,
+        "abs_error": 9.63
+      },
+      {
+        "engine_id": 61,
+        "life_cycles": 159,
+        "true_rul": 21.0,
+        "pred_rul": 30.09,
+        "error": 9.09,
+        "abs_error": 9.09
+      },
+      {
+        "engine_id": 62,
+        "life_cycles": 232,
+        "true_rul": 54.0,
+        "pred_rul": 55.18,
+        "error": 1.18,
+        "abs_error": 1.18
+      },
+      {
+        "engine_id": 63,
+        "life_cycles": 155,
+        "true_rul": 72.0,
+        "pred_rul": 95.01,
+        "error": 23.01,
+        "abs_error": 23.01
+      },
+      {
+        "engine_id": 64,
+        "life_cycles": 168,
+        "true_rul": 28.0,
+        "pred_rul": 49.3,
+        "error": 21.3,
+        "abs_error": 21.3
+      },
+      {
+        "engine_id": 65,
+        "life_cycles": 71,
+        "true_rul": 128.0,
+        "pred_rul": 121.94,
+        "error": -6.06,
+        "abs_error": 6.06
+      },
+      {
+        "engine_id": 66,
+        "life_cycles": 147,
+        "true_rul": 14.0,
+        "pred_rul": 17.31,
+        "error": 3.31,
+        "abs_error": 3.31
+      },
+      {
+        "engine_id": 67,
+        "life_cycles": 71,
+        "true_rul": 77.0,
+        "pred_rul": 104.99,
+        "error": 27.99,
+        "abs_error": 27.99
+      },
+      {
+        "engine_id": 68,
+        "life_cycles": 187,
+        "true_rul": 8.0,
+        "pred_rul": 9.83,
+        "error": 1.83,
+        "abs_error": 1.83
+      },
+      {
+        "engine_id": 69,
+        "life_cycles": 54,
+        "true_rul": 121.0,
+        "pred_rul": 113.34,
+        "error": -7.66,
+        "abs_error": 7.66
+      },
+      {
+        "engine_id": 70,
+        "life_cycles": 152,
+        "true_rul": 94.0,
+        "pred_rul": 109.84,
+        "error": 15.84,
+        "abs_error": 15.84
+      },
+      {
+        "engine_id": 71,
+        "life_cycles": 68,
+        "true_rul": 118.0,
+        "pred_rul": 103.72,
+        "error": -14.28,
+        "abs_error": 14.28
+      },
+      {
+        "engine_id": 72,
+        "life_cycles": 131,
+        "true_rul": 50.0,
+        "pred_rul": 77.72,
+        "error": 27.72,
+        "abs_error": 27.72
+      },
+      {
+        "engine_id": 73,
+        "life_cycles": 112,
+        "true_rul": 131.0,
+        "pred_rul": 115.81,
+        "error": -15.19,
+        "abs_error": 15.19
+      },
+      {
+        "engine_id": 74,
+        "life_cycles": 137,
+        "true_rul": 126.0,
+        "pred_rul": 92.81,
+        "error": -33.19,
+        "abs_error": 33.19
+      },
+      {
+        "engine_id": 75,
+        "life_cycles": 88,
+        "true_rul": 113.0,
+        "pred_rul": 110.21,
+        "error": -2.79,
+        "abs_error": 2.79
+      },
+      {
+        "engine_id": 76,
+        "life_cycles": 205,
+        "true_rul": 10.0,
+        "pred_rul": 11.82,
+        "error": 1.82,
+        "abs_error": 1.82
+      },
+      {
+        "engine_id": 77,
+        "life_cycles": 162,
+        "true_rul": 34.0,
+        "pred_rul": 55.96,
+        "error": 21.96,
+        "abs_error": 21.96
+      },
+      {
+        "engine_id": 78,
+        "life_cycles": 72,
+        "true_rul": 107.0,
+        "pred_rul": 123.99,
+        "error": 16.99,
+        "abs_error": 16.99
+      },
+      {
+        "engine_id": 79,
+        "life_cycles": 101,
+        "true_rul": 63.0,
+        "pred_rul": 116.26,
+        "error": 53.26,
+        "abs_error": 53.26
+      },
+      {
+        "engine_id": 80,
+        "life_cycles": 133,
+        "true_rul": 90.0,
+        "pred_rul": 98.59,
+        "error": 8.59,
+        "abs_error": 8.59
+      },
+      {
+        "engine_id": 81,
+        "life_cycles": 213,
+        "true_rul": 8.0,
+        "pred_rul": 6.47,
+        "error": -1.53,
+        "abs_error": 1.53
+      },
+      {
+        "engine_id": 82,
+        "life_cycles": 162,
+        "true_rul": 9.0,
+        "pred_rul": 10.86,
+        "error": 1.86,
+        "abs_error": 1.86
+      },
+      {
+        "engine_id": 83,
+        "life_cycles": 73,
+        "true_rul": 137.0,
+        "pred_rul": 116.82,
+        "error": -20.18,
+        "abs_error": 20.18
+      },
+      {
+        "engine_id": 84,
+        "life_cycles": 172,
+        "true_rul": 58.0,
+        "pred_rul": 65.17,
+        "error": 7.17,
+        "abs_error": 7.17
+      },
+      {
+        "engine_id": 85,
+        "life_cycles": 34,
+        "true_rul": 118.0,
+        "pred_rul": 115.82,
+        "error": -2.18,
+        "abs_error": 2.18
+      },
+      {
+        "engine_id": 86,
+        "life_cycles": 110,
+        "true_rul": 89.0,
+        "pred_rul": 96.86,
+        "error": 7.86,
+        "abs_error": 7.86
+      },
+      {
+        "engine_id": 87,
+        "life_cycles": 56,
+        "true_rul": 116.0,
+        "pred_rul": 114.14,
+        "error": -1.86,
+        "abs_error": 1.86
+      },
+      {
+        "engine_id": 88,
+        "life_cycles": 68,
+        "true_rul": 115.0,
+        "pred_rul": 117.0,
+        "error": 2.0,
+        "abs_error": 2.0
+      },
+      {
+        "engine_id": 89,
+        "life_cycles": 177,
+        "true_rul": 136.0,
+        "pred_rul": 117.94,
+        "error": -18.06,
+        "abs_error": 18.06
+      },
+      {
+        "engine_id": 90,
+        "life_cycles": 146,
+        "true_rul": 28.0,
+        "pred_rul": 28.88,
+        "error": 0.88,
+        "abs_error": 0.88
+      },
+      {
+        "engine_id": 91,
+        "life_cycles": 234,
+        "true_rul": 38.0,
+        "pred_rul": 20.47,
+        "error": -17.53,
+        "abs_error": 17.53
+      },
+      {
+        "engine_id": 92,
+        "life_cycles": 150,
+        "true_rul": 20.0,
+        "pred_rul": 18.47,
+        "error": -1.53,
+        "abs_error": 1.53
+      },
+      {
+        "engine_id": 93,
+        "life_cycles": 244,
+        "true_rul": 85.0,
+        "pred_rul": 46.17,
+        "error": -38.83,
+        "abs_error": 38.83
+      },
+      {
+        "engine_id": 94,
+        "life_cycles": 133,
+        "true_rul": 55.0,
+        "pred_rul": 69.35,
+        "error": 14.35,
+        "abs_error": 14.35
+      },
+      {
+        "engine_id": 95,
+        "life_cycles": 89,
+        "true_rul": 128.0,
+        "pred_rul": 109.56,
+        "error": -18.44,
+        "abs_error": 18.44
+      },
+      {
+        "engine_id": 96,
+        "life_cycles": 97,
+        "true_rul": 137.0,
+        "pred_rul": 122.51,
+        "error": -14.49,
+        "abs_error": 14.49
+      },
+      {
+        "engine_id": 97,
+        "life_cycles": 134,
+        "true_rul": 82.0,
+        "pred_rul": 95.69,
+        "error": 13.69,
+        "abs_error": 13.69
+      },
+      {
+        "engine_id": 98,
+        "life_cycles": 121,
+        "true_rul": 59.0,
+        "pred_rul": 94.49,
+        "error": 35.49,
+        "abs_error": 35.49
+      },
+      {
+        "engine_id": 99,
+        "life_cycles": 97,
+        "true_rul": 117.0,
+        "pred_rul": 123.33,
+        "error": 6.33,
+        "abs_error": 6.33
+      },
+      {
+        "engine_id": 100,
+        "life_cycles": 198,
+        "true_rul": 20.0,
+        "pred_rul": 28.09,
+        "error": 8.09,
+        "abs_error": 8.09
+      }
+    ],
+    "median_life": 133.5,
+    "groups": [
+      [
+        "moderate_error",
+        88
+      ],
+      [
+        "late_prediction",
+        63
+      ],
+      [
+        "long_life",
+        50
+      ],
+      [
+        "short_life",
+        50
+      ],
+      [
+        "early_prediction",
+        37
+      ],
+      [
+        "large_error",
+        11
+      ],
+      [
+        "very_large_error",
+        1
+      ]
+    ],
+    "worst": [
+      {
+        "engine_id": 79,
+        "life_cycles": 101,
+        "true_rul": 63.0,
+        "pred_rul": 116.26,
+        "error": 53.26,
+        "abs_error": 53.26
+      },
+      {
+        "engine_id": 27,
+        "life_cycles": 140,
+        "true_rul": 66.0,
+        "pred_rul": 106.14,
+        "error": 40.14,
+        "abs_error": 40.14
+      },
+      {
+        "engine_id": 93,
+        "life_cycles": 244,
+        "true_rul": 85.0,
+        "pred_rul": 46.17,
+        "error": -38.83,
+        "abs_error": 38.83
+      },
+      {
+        "engine_id": 12,
+        "life_cycles": 217,
+        "true_rul": 124.0,
+        "pred_rul": 87.1,
+        "error": -36.9,
+        "abs_error": 36.9
+      },
+      {
+        "engine_id": 47,
+        "life_cycles": 73,
+        "true_rul": 135.0,
+        "pred_rul": 99.18,
+        "error": -35.82,
+        "abs_error": 35.82
+      },
+      {
+        "engine_id": 98,
+        "life_cycles": 121,
+        "true_rul": 59.0,
+        "pred_rul": 94.49,
+        "error": 35.49,
+        "abs_error": 35.49
+      },
+      {
+        "engine_id": 55,
+        "life_cycles": 113,
+        "true_rul": 137.0,
+        "pred_rul": 101.57,
+        "error": -35.43,
+        "abs_error": 35.43
+      },
+      {
+        "engine_id": 43,
+        "life_cycles": 172,
+        "true_rul": 59.0,
+        "pred_rul": 94.32,
+        "error": 35.32,
+        "abs_error": 35.32
+      },
+      {
+        "engine_id": 25,
+        "life_cycles": 48,
+        "true_rul": 145.0,
+        "pred_rul": 110.13,
+        "error": -34.87,
+        "abs_error": 34.87
+      },
+      {
+        "engine_id": 45,
+        "life_cycles": 152,
+        "true_rul": 114.0,
+        "pred_rul": 80.7,
+        "error": -33.3,
+        "abs_error": 33.3
+      },
+      {
+        "engine_id": 74,
+        "life_cycles": 137,
+        "true_rul": 126.0,
+        "pred_rul": 92.81,
+        "error": -33.19,
+        "abs_error": 33.19
+      },
+      {
+        "engine_id": 41,
+        "life_cycles": 123,
+        "true_rul": 18.0,
+        "pred_rul": 48.2,
+        "error": 30.2,
+        "abs_error": 30.2
+      },
+      {
+        "engine_id": 50,
+        "life_cycles": 74,
+        "true_rul": 79.0,
+        "pred_rul": 108.21,
+        "error": 29.21,
+        "abs_error": 29.21
+      },
+      {
+        "engine_id": 15,
+        "life_cycles": 76,
+        "true_rul": 83.0,
+        "pred_rul": 111.73,
+        "error": 28.73,
+        "abs_error": 28.73
+      },
+      {
+        "engine_id": 67,
+        "life_cycles": 71,
+        "true_rul": 77.0,
+        "pred_rul": 104.99,
+        "error": 27.99,
+        "abs_error": 27.99
+      },
+      {
+        "engine_id": 72,
+        "life_cycles": 131,
+        "true_rul": 50.0,
+        "pred_rul": 77.72,
+        "error": 27.72,
+        "abs_error": 27.72
+      },
+      {
+        "engine_id": 6,
+        "life_cycles": 105,
+        "true_rul": 93.0,
+        "pred_rul": 119.82,
+        "error": 26.82,
+        "abs_error": 26.82
+      },
+      {
+        "engine_id": 18,
+        "life_cycles": 133,
+        "true_rul": 28.0,
+        "pred_rul": 54.68,
+        "error": 26.68,
+        "abs_error": 26.68
+      },
+      {
+        "engine_id": 48,
+        "life_cycles": 78,
+        "true_rul": 92.0,
+        "pred_rul": 117.42,
+        "error": 25.42,
+        "abs_error": 25.42
+      },
+      {
+        "engine_id": 4,
+        "life_cycles": 106,
+        "true_rul": 82.0,
+        "pred_rul": 106.9,
+        "error": 24.9,
+        "abs_error": 24.9
+      },
+      {
+        "engine_id": 39,
+        "life_cycles": 37,
+        "true_rul": 142.0,
+        "pred_rul": 118.43,
+        "error": -23.57,
+        "abs_error": 23.57
+      },
+      {
+        "engine_id": 37,
+        "life_cycles": 121,
+        "true_rul": 21.0,
+        "pred_rul": 44.26,
+        "error": 23.26,
+        "abs_error": 23.26
+      },
+      {
+        "engine_id": 63,
+        "life_cycles": 155,
+        "true_rul": 72.0,
+        "pred_rul": 95.01,
+        "error": 23.01,
+        "abs_error": 23.01
+      },
+      {
+        "engine_id": 77,
+        "life_cycles": 162,
+        "true_rul": 34.0,
+        "pred_rul": 55.96,
+        "error": 21.96,
+        "abs_error": 21.96
+      },
+      {
+        "engine_id": 64,
+        "life_cycles": 168,
+        "true_rul": 28.0,
+        "pred_rul": 49.3,
+        "error": 21.3,
+        "abs_error": 21.3
+      },
+      {
+        "engine_id": 16,
+        "life_cycles": 113,
+        "true_rul": 84.0,
+        "pred_rul": 105.05,
+        "error": 21.05,
+        "abs_error": 21.05
+      },
+      {
+        "engine_id": 83,
+        "life_cycles": 73,
+        "true_rul": 137.0,
+        "pred_rul": 116.82,
+        "error": -20.18,
+        "abs_error": 20.18
+      },
+      {
+        "engine_id": 30,
+        "life_cycles": 143,
+        "true_rul": 115.0,
+        "pred_rul": 95.81,
+        "error": -19.19,
+        "abs_error": 19.19
+      },
+      {
+        "engine_id": 2,
+        "life_cycles": 49,
+        "true_rul": 98.0,
+        "pred_rul": 117.14,
+        "error": 19.14,
+        "abs_error": 19.14
+      },
+      {
+        "engine_id": 54,
+        "life_cycles": 121,
+        "true_rul": 97.0,
+        "pred_rul": 115.53,
+        "error": 18.53,
+        "abs_error": 18.53
+      },
+      {
+        "engine_id": 95,
+        "life_cycles": 89,
+        "true_rul": 128.0,
+        "pred_rul": 109.56,
+        "error": -18.44,
+        "abs_error": 18.44
+      },
+      {
+        "engine_id": 89,
+        "life_cycles": 177,
+        "true_rul": 136.0,
+        "pred_rul": 117.94,
+        "error": -18.06,
+        "abs_error": 18.06
+      },
+      {
+        "engine_id": 91,
+        "life_cycles": 234,
+        "true_rul": 38.0,
+        "pred_rul": 20.47,
+        "error": -17.53,
+        "abs_error": 17.53
+      },
+      {
+        "engine_id": 78,
+        "life_cycles": 72,
+        "true_rul": 107.0,
+        "pred_rul": 123.99,
+        "error": 16.99,
+        "abs_error": 16.99
+      },
+      {
+        "engine_id": 57,
+        "life_cycles": 160,
+        "true_rul": 103.0,
+        "pred_rul": 87.06,
+        "error": -15.94,
+        "abs_error": 15.94
+      },
+      {
+        "engine_id": 70,
+        "life_cycles": 152,
+        "true_rul": 94.0,
+        "pred_rul": 109.84,
+        "error": 15.84,
+        "abs_error": 15.84
+      },
+      {
+        "engine_id": 19,
+        "life_cycles": 135,
+        "true_rul": 87.0,
+        "pred_rul": 102.74,
+        "error": 15.74,
+        "abs_error": 15.74
+      },
+      {
+        "engine_id": 73,
+        "life_cycles": 112,
+        "true_rul": 131.0,
+        "pred_rul": 115.81,
+        "error": -15.19,
+        "abs_error": 15.19
+      },
+      {
+        "engine_id": 96,
+        "life_cycles": 97,
+        "true_rul": 137.0,
+        "pred_rul": 122.51,
+        "error": -14.49,
+        "abs_error": 14.49
+      },
+      {
+        "engine_id": 3,
+        "life_cycles": 126,
+        "true_rul": 69.0,
+        "pred_rul": 54.52,
+        "error": -14.48,
+        "abs_error": 14.48
+      },
+      {
+        "engine_id": 94,
+        "life_cycles": 133,
+        "true_rul": 55.0,
+        "pred_rul": 69.35,
+        "error": 14.35,
+        "abs_error": 14.35
+      },
+      {
+        "engine_id": 71,
+        "life_cycles": 68,
+        "true_rul": 118.0,
+        "pred_rul": 103.72,
+        "error": -14.28,
+        "abs_error": 14.28
+      },
+      {
+        "engine_id": 97,
+        "life_cycles": 134,
+        "true_rul": 82.0,
+        "pred_rul": 95.69,
+        "error": 13.69,
+        "abs_error": 13.69
+      },
+      {
+        "engine_id": 58,
+        "life_cycles": 176,
+        "true_rul": 37.0,
+        "pred_rul": 49.64,
+        "error": 12.64,
+        "abs_error": 12.64
+      },
+      {
+        "engine_id": 5,
+        "life_cycles": 98,
+        "true_rul": 91.0,
+        "pred_rul": 102.44,
+        "error": 11.44,
+        "abs_error": 11.44
+      },
+      {
+        "engine_id": 21,
+        "life_cycles": 148,
+        "true_rul": 57.0,
+        "pred_rul": 68.26,
+        "error": 11.26,
+        "abs_error": 11.26
+      },
+      {
+        "engine_id": 32,
+        "life_cycles": 145,
+        "true_rul": 48.0,
+        "pred_rul": 58.98,
+        "error": 10.98,
+        "abs_error": 10.98
+      },
+      {
+        "engine_id": 1,
+        "life_cycles": 31,
+        "true_rul": 112.0,
+        "pred_rul": 122.56,
+        "error": 10.56,
+        "abs_error": 10.56
+      },
+      {
+        "engine_id": 10,
+        "life_cycles": 192,
+        "true_rul": 96.0,
+        "pred_rul": 86.19,
+        "error": -9.81,
+        "abs_error": 9.81
+      },
+      {
+        "engine_id": 60,
+        "life_cycles": 147,
+        "true_rul": 100.0,
+        "pred_rul": 109.63,
+        "error": 9.63,
+        "abs_error": 9.63
+      },
+      {
+        "engine_id": 61,
+        "life_cycles": 159,
+        "true_rul": 21.0,
+        "pred_rul": 30.09,
+        "error": 9.09,
+        "abs_error": 9.09
+      },
+      {
+        "engine_id": 23,
+        "life_cycles": 130,
+        "true_rul": 113.0,
+        "pred_rul": 121.89,
+        "error": 8.89,
+        "abs_error": 8.89
+      },
+      {
+        "engine_id": 80,
+        "life_cycles": 133,
+        "true_rul": 90.0,
+        "pred_rul": 98.59,
+        "error": 8.59,
+        "abs_error": 8.59
+      },
+      {
+        "engine_id": 22,
+        "life_cycles": 39,
+        "true_rul": 111.0,
+        "pred_rul": 119.42,
+        "error": 8.42,
+        "abs_error": 8.42
+      },
+      {
+        "engine_id": 100,
+        "life_cycles": 198,
+        "true_rul": 20.0,
+        "pred_rul": 28.09,
+        "error": 8.09,
+        "abs_error": 8.09
+      },
+      {
+        "engine_id": 86,
+        "life_cycles": 110,
+        "true_rul": 89.0,
+        "pred_rul": 96.86,
+        "error": 7.86,
+        "abs_error": 7.86
+      },
+      {
+        "engine_id": 24,
+        "life_cycles": 186,
+        "true_rul": 20.0,
+        "pred_rul": 27.84,
+        "error": 7.84,
+        "abs_error": 7.84
+      },
+      {
+        "engine_id": 69,
+        "life_cycles": 54,
+        "true_rul": 121.0,
+        "pred_rul": 113.34,
+        "error": -7.66,
+        "abs_error": 7.66
+      },
+      {
+        "engine_id": 84,
+        "life_cycles": 172,
+        "true_rul": 58.0,
+        "pred_rul": 65.17,
+        "error": 7.17,
+        "abs_error": 7.17
+      },
+      {
+        "engine_id": 40,
+        "life_cycles": 133,
+        "true_rul": 28.0,
+        "pred_rul": 34.6,
+        "error": 6.6,
+        "abs_error": 6.6
+      },
+      {
+        "engine_id": 59,
+        "life_cycles": 94,
+        "true_rul": 114.0,
+        "pred_rul": 120.52,
+        "error": 6.52,
+        "abs_error": 6.52
+      },
+      {
+        "engine_id": 99,
+        "life_cycles": 97,
+        "true_rul": 117.0,
+        "pred_rul": 123.33,
+        "error": 6.33,
+        "abs_error": 6.33
+      },
+      {
+        "engine_id": 44,
+        "life_cycles": 54,
+        "true_rul": 109.0,
+        "pred_rul": 115.27,
+        "error": 6.27,
+        "abs_error": 6.27
+      },
+      {
+        "engine_id": 65,
+        "life_cycles": 71,
+        "true_rul": 128.0,
+        "pred_rul": 121.94,
+        "error": -6.06,
+        "abs_error": 6.06
+      },
+      {
+        "engine_id": 52,
+        "life_cycles": 189,
+        "true_rul": 29.0,
+        "pred_rul": 35.03,
+        "error": 6.03,
+        "abs_error": 6.03
+      },
+      {
+        "engine_id": 7,
+        "life_cycles": 160,
+        "true_rul": 91.0,
+        "pred_rul": 96.91,
+        "error": 5.91,
+        "abs_error": 5.91
+      },
+      {
+        "engine_id": 11,
+        "life_cycles": 83,
+        "true_rul": 97.0,
+        "pred_rul": 92.01,
+        "error": -4.99,
+        "abs_error": 4.99
+      },
+      {
+        "engine_id": 14,
+        "life_cycles": 46,
+        "true_rul": 107.0,
+        "pred_rul": 102.16,
+        "error": -4.84,
+        "abs_error": 4.84
+      },
+      {
+        "engine_id": 53,
+        "life_cycles": 164,
+        "true_rul": 26.0,
+        "pred_rul": 30.83,
+        "error": 4.83,
+        "abs_error": 4.83
+      },
+      {
+        "engine_id": 29,
+        "life_cycles": 171,
+        "true_rul": 90.0,
+        "pred_rul": 85.2,
+        "error": -4.8,
+        "abs_error": 4.8
+      },
+      {
+        "engine_id": 8,
+        "life_cycles": 166,
+        "true_rul": 95.0,
+        "pred_rul": 90.66,
+        "error": -4.34,
+        "abs_error": 4.34
+      },
+      {
+        "engine_id": 17,
+        "life_cycles": 165,
+        "true_rul": 50.0,
+        "pred_rul": 54.07,
+        "error": 4.07,
+        "abs_error": 4.07
+      },
+      {
+        "engine_id": 31,
+        "life_cycles": 196,
+        "true_rul": 8.0,
+        "pred_rul": 11.78,
+        "error": 3.78,
+        "abs_error": 3.78
+      },
+      {
+        "engine_id": 66,
+        "life_cycles": 147,
+        "true_rul": 14.0,
+        "pred_rul": 17.31,
+        "error": 3.31,
+        "abs_error": 3.31
+      },
+      {
+        "engine_id": 26,
+        "life_cycles": 76,
+        "true_rul": 119.0,
+        "pred_rul": 115.72,
+        "error": -3.28,
+        "abs_error": 3.28
+      },
+      {
+        "engine_id": 36,
+        "life_cycles": 126,
+        "true_rul": 19.0,
+        "pred_rul": 22.17,
+        "error": 3.17,
+        "abs_error": 3.17
+      },
+      {
+        "engine_id": 28,
+        "life_cycles": 158,
+        "true_rul": 97.0,
+        "pred_rul": 100.03,
+        "error": 3.03,
+        "abs_error": 3.03
+      },
+      {
+        "engine_id": 42,
+        "life_cycles": 156,
+        "true_rul": 10.0,
+        "pred_rul": 12.94,
+        "error": 2.94,
+        "abs_error": 2.94
+      },
+      {
+        "engine_id": 75,
+        "life_cycles": 88,
+        "true_rul": 113.0,
+        "pred_rul": 110.21,
+        "error": -2.79,
+        "abs_error": 2.79
+      },
+      {
+        "engine_id": 9,
+        "life_cycles": 55,
+        "true_rul": 111.0,
+        "pred_rul": 108.37,
+        "error": -2.63,
+        "abs_error": 2.63
+      },
+      {
+        "engine_id": 49,
+        "life_cycles": 303,
+        "true_rul": 21.0,
+        "pred_rul": 18.38,
+        "error": -2.62,
+        "abs_error": 2.62
+      },
+      {
+        "engine_id": 38,
+        "life_cycles": 125,
+        "true_rul": 50.0,
+        "pred_rul": 47.53,
+        "error": -2.47,
+        "abs_error": 2.47
+      },
+      {
+        "engine_id": 85,
+        "life_cycles": 34,
+        "true_rul": 118.0,
+        "pred_rul": 115.82,
+        "error": -2.18,
+        "abs_error": 2.18
+      },
+      {
+        "engine_id": 13,
+        "life_cycles": 195,
+        "true_rul": 95.0,
+        "pred_rul": 97.11,
+        "error": 2.11,
+        "abs_error": 2.11
+      },
+      {
+        "engine_id": 88,
+        "life_cycles": 68,
+        "true_rul": 115.0,
+        "pred_rul": 117.0,
+        "error": 2.0,
+        "abs_error": 2.0
+      },
+      {
+        "engine_id": 82,
+        "life_cycles": 162,
+        "true_rul": 9.0,
+        "pred_rul": 10.86,
+        "error": 1.86,
+        "abs_error": 1.86
+      },
+      {
+        "engine_id": 87,
+        "life_cycles": 56,
+        "true_rul": 116.0,
+        "pred_rul": 114.14,
+        "error": -1.86,
+        "abs_error": 1.86
+      },
+      {
+        "engine_id": 68,
+        "life_cycles": 187,
+        "true_rul": 8.0,
+        "pred_rul": 9.83,
+        "error": 1.83,
+        "abs_error": 1.83
+      },
+      {
+        "engine_id": 76,
+        "life_cycles": 205,
+        "true_rul": 10.0,
+        "pred_rul": 11.82,
+        "error": 1.82,
+        "abs_error": 1.82
+      },
+      {
+        "engine_id": 51,
+        "life_cycles": 144,
+        "true_rul": 114.0,
+        "pred_rul": 112.4,
+        "error": -1.6,
+        "abs_error": 1.6
+      },
+      {
+        "engine_id": 81,
+        "life_cycles": 213,
+        "true_rul": 8.0,
+        "pred_rul": 6.47,
+        "error": -1.53,
+        "abs_error": 1.53
+      },
+      {
+        "engine_id": 92,
+        "life_cycles": 150,
+        "true_rul": 20.0,
+        "pred_rul": 18.47,
+        "error": -1.53,
+        "abs_error": 1.53
+      },
+      {
+        "engine_id": 46,
+        "life_cycles": 146,
+        "true_rul": 47.0,
+        "pred_rul": 48.27,
+        "error": 1.27,
+        "abs_error": 1.27
+      },
+      {
+        "engine_id": 62,
+        "life_cycles": 232,
+        "true_rul": 54.0,
+        "pred_rul": 55.18,
+        "error": 1.18,
+        "abs_error": 1.18
+      },
+      {
+        "engine_id": 33,
+        "life_cycles": 50,
+        "true_rul": 106.0,
+        "pred_rul": 104.84,
+        "error": -1.16,
+        "abs_error": 1.16
+      },
+      {
+        "engine_id": 90,
+        "life_cycles": 146,
+        "true_rul": 28.0,
+        "pred_rul": 28.88,
+        "error": 0.88,
+        "abs_error": 0.88
+      },
+      {
+        "engine_id": 56,
+        "life_cycles": 136,
+        "true_rul": 15.0,
+        "pred_rul": 15.63,
+        "error": 0.63,
+        "abs_error": 0.63
+      },
+      {
+        "engine_id": 34,
+        "life_cycles": 203,
+        "true_rul": 7.0,
+        "pred_rul": 7.33,
+        "error": 0.33,
+        "abs_error": 0.33
+      },
+      {
+        "engine_id": 20,
+        "life_cycles": 184,
+        "true_rul": 16.0,
+        "pred_rul": 15.73,
+        "error": -0.27,
+        "abs_error": 0.27
+      },
+      {
+        "engine_id": 35,
+        "life_cycles": 198,
+        "true_rul": 11.0,
+        "pred_rul": 11.06,
+        "error": 0.06,
+        "abs_error": 0.06
+      }
+    ],
+    "constant_cols_global": [
+      "op3",
+      "s1",
+      "s5",
+      "s10",
+      "s16",
+      "s18",
+      "s19"
+    ],
+    "const_check": {
+      "op3": {
+        "values_all_engines": [
+          100.0
+        ],
+        "values_worst10_engines": [
+          100.0
+        ],
+        "identical": true
+      },
+      "s1": {
+        "values_all_engines": [
+          518.67
+        ],
+        "values_worst10_engines": [
+          518.67
+        ],
+        "identical": true
+      },
+      "s5": {
+        "values_all_engines": [
+          14.62
+        ],
+        "values_worst10_engines": [
+          14.62
+        ],
+        "identical": true
+      },
+      "s10": {
+        "values_all_engines": [
+          1.3
+        ],
+        "values_worst10_engines": [
+          1.3
+        ],
+        "identical": true
+      },
+      "s16": {
+        "values_all_engines": [
+          0.03
+        ],
+        "values_worst10_engines": [
+          0.03
+        ],
+        "identical": true
+      },
+      "s18": {
+        "values_all_engines": [
+          2388.0
+        ],
+        "values_worst10_engines": [
+          2388.0
+        ],
+        "identical": true
+      },
+      "s19": {
+        "values_all_engines": [
+          100.0
+        ],
+        "values_worst10_engines": [
+          100.0
+        ],
+        "identical": true
+      }
+    },
+    "n_engines": 100
+  }
+}

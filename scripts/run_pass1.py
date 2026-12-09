@@ -13,8 +13,10 @@ Hard gates honoured here:
   - macro-F1 headline, per-class recall always printed, accuracy secondary
   - every run appends ledger rows with commit/config/data version/seed
 
-There is no git repo in staging yet, so the ledger commit column is
-'local-staging' and every row's conclusion says so.
+The ledger commit column uses src.gitinfo.current_commit() — the real
+git short hash of HEAD (staging became a local git repo on 2026-12-09);
+it falls back to 'local-staging' only when run outside a repo, which is
+what the pre-git rows honestly recorded.
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.data_loading import CLASS_NAMES, load_npz, load_wm811k  # noqa: E402
+from src.gitinfo import current_commit  # noqa: E402
 from src.features import extract_feature_matrix  # noqa: E402
 from src.metrics import evaluate, evaluate_always_none  # noqa: E402
 from src.models import train_classical  # noqa: E402
@@ -156,9 +159,23 @@ def main() -> None:
               f"{seeds}; accuracy(mean)={round(float(accs.mean()), 4)} (secondary)")
         print(f"    per-class recall (mean over seeds): {mean_recall}")
         multi = len(seeds) >= 3
+        commit = current_commit()
+        if synthetic:
+            # Audit minor 1: name the actual disqualifier. Synthetic rows
+            # are not headline results because the DATA is synthetic —
+            # not because of the seed count (these runs use 3 seeds).
+            gate_note = (f"NOT a headline result (synthetic data is the "
+                         f"disqualifier; this was a {len(seeds)}-seed run; "
+                         f"commit={commit}).")
+        elif multi:
+            gate_note = (f"Meets the 3-seed gate for a Pass 1 baseline "
+                         f"number (commit={commit}).")
+        else:
+            gate_note = (f"NOT a headline result ({len(seeds)} seed(s), "
+                         f"below the 3-seed gate; commit={commit}).")
         rows.append({
             "date": str(date.today()),
-            "commit": "local-staging",
+            "commit": commit,
             "data_version": data_version,
             "split": split_name,
             "config": f"configs/pass1_baseline.json; model={model_name}",
@@ -176,11 +193,7 @@ def main() -> None:
                 f"({','.join(str(s) for s in seeds)}); "
                 f"accuracy(mean)={round(float(accs.mean()), 4)} (secondary). "
                 f"Source: {data_version}. "
-                + ("Meets the 3-seed gate for a Pass 1 baseline number "
-                   "(commit=local-staging, no git repo yet)."
-                   if multi and not synthetic else
-                   "NOT a headline result (single seed and/or synthetic data; "
-                   "commit=local-staging, no git repo yet).")
+                + gate_note
             ),
         })
 

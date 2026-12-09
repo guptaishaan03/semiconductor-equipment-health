@@ -25,18 +25,18 @@ are anonymised): missing-cell count, position in time, score margin
 (|score − threshold|; borderline < 0.1, confident ≥ 0.3), and error type. 'High missingness' = missing-cell
 count at or above the test set's 75th percentile (24 cells).
 
-### Random forest — 42 misclassified of 314 test runs (threshold 0.1867, set on train for 5% false-alarm rate)
+### Random forest — 42 misclassified of 314 test runs (threshold 0.1900, set on train for 5% false-alarm rate)
 
 | Group | Failures |
 |---|---|
-| borderline_score | 34 |
+| borderline_score | 35 |
 | false_alarm | 29 |
 | missed_fail | 13 |
 | high_missingness | 11 |
 | other | 4 |
 | late_in_test_period | 3 |
 
-### Logistic regression — 21 misclassified of 314 test runs (threshold 0.8444, set on train for 5% false-alarm rate)
+### Logistic regression — 21 misclassified of 314 test runs (threshold 0.8448, set on train for 5% false-alarm rate)
 
 | Group | Failures |
 |---|---|
@@ -52,16 +52,16 @@ count at or above the test set's 75th percentile (24 cells).
 
 | Run | When | True | Score (thr) | Margin | Missing cells | Position in test period | Why picked |
 |---|---|---|---|---|---|---|---|
-| 1302 | 2008-10-04 23:18:00 | fail | 0.087 (0.187) | 0.100 | 16 | 0.16 | largest-margin missed fail |
-| 1555 | 2008-10-16 04:50:00 | pass | 0.197 (0.187) | 0.010 | 60 | 0.96 | highest missing-cell count |
-| 1365 | 2008-10-06 15:00:00 | fail | 0.180 (0.187) | 0.007 | 12 | 0.36 | most borderline error |
-| 1326 | 2008-10-05 16:15:00 | pass | 0.340 (0.187) | 0.153 | 8 | 0.23 | largest-margin false alarm |
-| 1254 | 2008-10-02 21:32:00 | fail | 0.127 (0.187) | 0.060 | 12 | 0.00 | earliest failure in the test period |
+| 1302 | 2008-10-04 23:18:00 | fail | 0.087 (0.190) | 0.103 | 16 | 0.16 | largest-margin missed fail |
+| 1555 | 2008-10-16 04:50:00 | pass | 0.197 (0.190) | 0.007 | 60 | 0.96 | highest missing-cell count |
+| 1427 | 2008-10-08 17:14:00 | pass | 0.193 (0.190) | 0.003 | 20 | 0.56 | most borderline error |
+| 1326 | 2008-10-05 16:15:00 | pass | 0.340 (0.190) | 0.150 | 8 | 0.23 | largest-margin false alarm |
+| 1254 | 2008-10-02 21:32:00 | fail | 0.127 (0.190) | 0.063 | 12 | 0.00 | earliest failure in the test period |
 
 ### Biggest group and the suggested next fix — SECOM
 
 By error type, the random forest's failures split into 13 missed fails and 29 false alarms. The biggest
-actionable group is **borderline_score** (34 of 42 failures).
+actionable group is **borderline_score** (35 of 42 failures).
 
 **Suggested next fix (hypothesis, not applied):** these failures sit next to the decision line, so the operating point is the lever: sweep the threshold on TRAIN scores (cost-based, van Kollenburg et al. 2024 — a missed fail costs more than a false alarm) instead of fixing 5% FAR, and report the missed-fail/false-alarm trade on the same time split.
 
