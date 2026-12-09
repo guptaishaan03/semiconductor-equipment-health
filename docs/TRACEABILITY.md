@@ -10,15 +10,15 @@ not exist yet.
 | # | Full hash | Short | Date (UTC) | Subject |
 |---|---|---|---|---|
 | 1 | `cb058613e10f8d7c70b9efd190d1e6538f25d09f` | `cb05861` | 2026-12-09 | Pass 1: multi-dataset deep learning foundation (WM-811K/SECOM/C-MAPSS/SKAB/TEP, audit-fixed) |
-| 2 | recorded after the fact — see the note below | — | 2026-12-09 | Audit follow-ups: git-aware ledger, README snapshots, error-analysis raw artifact |
+| 2 | `bdca0ec3ec3ce433ac9a35f79f70e11368c66cb5` | `bdca0ec` | 2026-12-09 | Audit follow-ups: git-aware ledger, README snapshots, error-analysis raw artifact |
 
 **Note on commit 2's hash:** a commit cannot contain its own hash, so
 commit 2's full/short hash is recorded in this file by the small third
 commit that follows it, and is also stated in the session report. The
 hash written here by that third commit is:
 
-- Commit 2 full hash: `PENDING — filled in by the follow-up commit`
-- Commit 2 short hash: `PENDING`
+- Commit 2 full hash: `bdca0ec3ec3ce433ac9a35f79f70e11368c66cb5`
+- Commit 2 short hash: `bdca0ec`
 
 ## What the first commit contains
 
