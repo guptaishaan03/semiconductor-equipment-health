@@ -1,0 +1,35 @@
+# Data — never committed (see context/README.md hard gates)
+data/
+*.pkl
+*.pickle
+*.csv
+!experiments/ledger.csv
+*.parquet
+*.zip
+*.RData
+*.txt
+!requirements.txt
+*.h5
+*.npy
+*.npz
+
+# Model artefacts
+checkpoints/
+*.pt
+*.pth
+*.onnx
+runs/
+mlruns/
+wandb/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

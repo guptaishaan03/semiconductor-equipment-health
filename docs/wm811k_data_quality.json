@@ -1,0 +1,153 @@
+{
+  "n_total_maps": 811457,
+  "columns": [
+    "dieSize",
+    "failureType",
+    "lotName",
+    "trainTestLabel",
+    "waferIndex",
+    "waferMap"
+  ],
+  "n_distinct_lots_all_rows": 46293,
+  "n_single_label_rows_before_dedupe": 172950,
+  "n_unlabelled_excluded": 638507,
+  "n_multilabel_excluded": 0,
+  "n_unknown_label_excluded": 0,
+  "raw_class_counts_before_dedupe": {
+    "Center": 4294,
+    "Donut": 555,
+    "Edge-Loc": 5189,
+    "Edge-Ring": 9680,
+    "Loc": 3593,
+    "Random": 866,
+    "Scratch": 1193,
+    "Near-Full": 149,
+    "None": 147431
+  },
+  "map_size_distribution_all_rows": {
+    "n_unique_shapes": 632,
+    "rows_min": 6,
+    "rows_median": 36.0,
+    "rows_max": 300,
+    "cols_min": 3,
+    "cols_median": 35.0,
+    "cols_max": 205,
+    "top10_shapes": [
+      [
+        "32x29",
+        108687
+      ],
+      [
+        "25x27",
+        64083
+      ],
+      [
+        "49x39",
+        39323
+      ],
+      [
+        "26x26",
+        30078
+      ],
+      [
+        "30x34",
+        29513
+      ],
+      [
+        "33x33",
+        23886
+      ],
+      [
+        "33x29",
+        20276
+      ],
+      [
+        "39x37",
+        15327
+      ],
+      [
+        "52x59",
+        14812
+      ],
+      [
+        "31x31",
+        14569
+      ]
+    ]
+  },
+  "map_size_distribution_labelled_rows": {
+    "n_unique_shapes": 346,
+    "rows_min": 15,
+    "rows_median": 33.0,
+    "rows_max": 212,
+    "cols_min": 3,
+    "cols_median": 33.0,
+    "cols_max": 204,
+    "top10_shapes": [
+      [
+        "25x27",
+        18781
+      ],
+      [
+        "26x26",
+        14366
+      ],
+      [
+        "30x34",
+        12400
+      ],
+      [
+        "29x26",
+        11751
+      ],
+      [
+        "27x25",
+        10682
+      ],
+      [
+        "39x37",
+        10173
+      ],
+      [
+        "33x29",
+        8125
+      ],
+      [
+        "42x44",
+        6724
+      ],
+      [
+        "44x41",
+        6134
+      ],
+      [
+        "41x33",
+        5091
+      ]
+    ]
+  },
+  "dedupe_report": {
+    "n_input": 172950,
+    "n_unlabelled_excluded": 0,
+    "n_multilabel_excluded": 0,
+    "n_exact_duplicates_removed": 3238,
+    "n_conflicting_rows_removed": 28,
+    "n_conflicting_maps": 14,
+    "n_kept": 169684
+  },
+  "class_counts_after_dedupe": {
+    "Center": 4286,
+    "Donut": 555,
+    "Edge-Loc": 5151,
+    "Edge-Ring": 9672,
+    "Loc": 3572,
+    "Random": 852,
+    "Scratch": 1182,
+    "Near-Full": 141,
+    "None": 144273
+  },
+  "n_distinct_lots_after_dedupe": 10762,
+  "feature_extract_seconds_per_map_sample300": 0.00054,
+  "feature_extract_estimated_total_minutes": 1.5,
+  "deduped_npz_saved": "/home/hatch/workspace/projects/semiconductor-equipment-health/staging/data/processed/wm811k_deduped.npz"
+}

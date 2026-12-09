@@ -1,0 +1,162 @@
+{
+  "secom": {
+    "random_stratified|logistic_regression|pr_auc": [
+      0.1103,
+      0.2121,
+      0.1369,
+      0.2217,
+      0.1272
+    ],
+    "random_stratified|logistic_regression|recall_at_threshold": [
+      0.0952,
+      0.3333,
+      0.0952,
+      0.3333,
+      0.1429
+    ],
+    "random_stratified|logistic_regression|false_alarm_rate_at_threshold": [
+      0.0648,
+      0.0683,
+      0.0683,
+      0.0853,
+      0.0819
+    ],
+    "random_stratified|logistic_regression|geometric_mean": [
+      0.2984,
+      0.5573,
+      0.2979,
+      0.5522,
+      0.3622
+    ],
+    "random_stratified|random_forest|pr_auc": [
+      0.2639,
+      0.371,
+      0.1631,
+      0.3144,
+      0.1069
+    ],
+    "random_stratified|random_forest|recall_at_threshold": [
+      0.619,
+      0.9048,
+      0.4286,
+      0.619,
+      0.2857
+    ],
+    "random_stratified|random_forest|false_alarm_rate_at_threshold": [
+      0.2014,
+      0.2184,
+      0.1604,
+      0.1945,
+      0.1536
+    ],
+    "random_stratified|random_forest|geometric_mean": [
+      0.7031,
+      0.8409,
+      0.5999,
+      0.7061,
+      0.4918
+    ],
+    "time_based|logistic_regression|pr_auc": [
+      0.1482,
+      0.1482,
+      0.1482,
+      0.1482,
+      0.1482
+    ],
+    "time_based|logistic_regression|recall_at_threshold": [
+      0.0588,
+      0.0588,
+      0.0588,
+      0.0588,
+      0.0588
+    ],
+    "time_based|logistic_regression|false_alarm_rate_at_threshold": [
+      0.0168,
+      0.0168,
+      0.0168,
+      0.0168,
+      0.0168
+    ],
+    "time_based|logistic_regression|geometric_mean": [
+      0.2405,
+      0.2405,
+      0.2405,
+      0.2405,
+      0.2405
+    ],
+    "time_based|random_forest|pr_auc": [
+      0.1014,
+      0.0941,
+      0.08,
+      0.1089,
+      0.0801
+    ],
+    "time_based|random_forest|recall_at_threshold": [
+      0.2353,
+      0.1765,
+      0.1176,
+      0.2353,
+      0.0588
+    ],
+    "time_based|random_forest|false_alarm_rate_at_threshold": [
+      0.0976,
+      0.0774,
+      0.0741,
+      0.0909,
+      0.0673
+    ],
+    "time_based|random_forest|geometric_mean": [
+      0.4608,
+      0.4035,
+      0.33,
+      0.4625,
+      0.2342
+    ]
+  },
+  "flip": {
+    "holds_on_means": true,
+    "per_seed_full_flips": 4,
+    "verdict": "FLIP HOLDS on mean PR-AUC"
+  },
+  "cmapss": {
+    "ridge": {
+      "cap": [
+        18.482469381974497,
+        18.482469381974497,
+        18.482469381974497
+      ],
+      "uncapped": [
+        19.86805978347326,
+        19.86805978347326,
+        19.86805978347326
+      ],
+      "nasa": [
+        818.9716311866272,
+        818.9716311866272,
+        818.9716311866272
+      ]
+    },
+    "random_forest": {
+      "cap": [
+        16.842802190602782,
+        16.8629023172143,
+        16.97736621761399
+      ],
+      "uncapped": [
+        17.98863646929,
+        18.017767721948395,
+        18.079429542191303
+      ],
+      "nasa": [
+        702.0505372118838,
+        745.7692398404901,
+        752.9197011592574
+      ]
+    },
+    "constant": {
+      "cap": 41.573304573636385,
+      "uncapped": 42.741126397795995,
+      "nasa": 29639.79692687586
+    }
+  }
+}

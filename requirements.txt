@@ -1,0 +1,24 @@
+# Pass 1 — pinned-ish versions (ranges that resolved together at planning time).
+# Environment check 2026-12-08: this VM has numpy 1.26.4 + pandas 2.1.4;
+# torch and scikit-learn are NOT installed here yet — install in a venv
+# on the machine that will run training, do not install system-wide.
+#
+# Venv actually built 2026-12-08 (staging/venv/, unpinned install):
+#   python 3.12.3, numpy 2.5.5, pandas 3.1.2, scikit-learn 1.9.1, scipy 1.18.1
+#   — newer than the pins below; the pipeline and all 21 tests pass on them.
+#   CPU torch install FAILED on the first attempt (download.pytorch.org
+#   read timeouts, wheel stalled at ~103/174 MB) — see FAILURES.md.
+#   RETRY 2026-12-08 SUCCEEDED: torch 2.15.0+cpu installed from the
+#   PyTorch CPU index with TMPDIR pointed at the home filesystem
+#   (the plain PyPI install failed first with "No space left on device"
+#   because /tmp is a 512 MB tmpfs and the CUDA-bundled PyPI wheel is
+#   539 MB — the CPU wheel + TMPDIR workaround is the documented path).
+#   CNN and GRU are now TESTED here; see FAILURES.md and the ledger.
+numpy==1.26.*
+pandas==2.1.*
+scipy==1.11.*
+scikit-learn==1.3.*
+torch==2.2.*
+matplotlib==3.6.*
+pyyaml==6.0.*
+pytest==8.*

@@ -1,0 +1,34 @@
+{
+  "macro_f1_per_seed": [
+    0.7091,
+    0.6989,
+    0.6679
+  ],
+  "accuracy_per_seed": [
+    0.7386,
+    0.7354,
+    0.6738
+  ],
+  "per_class_recall_mean": {
+    "Center": 0.8097,
+    "Donut": 0.8333,
+    "Edge-Loc": 0.628,
+    "Edge-Ring": 0.9287,
+    "Loc": 0.3689,
+    "Random": 0.9222,
+    "Scratch": 0.3822,
+    "Near-Full": 0.9091,
+    "None": 0.8023
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "split_seed": 0,
+  "train_n": 16930,
+  "test_n": 5211,
+  "train_cap_per_class": 3000,
+  "test_cap_per_class": 1000,
+  "epochs": 10
+}
