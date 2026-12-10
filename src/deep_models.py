@@ -44,8 +44,47 @@ try:
             out, _ = self.gru(x)
             return self.head(out[:, -1, :]).squeeze(-1)
 
+    class WindowCNNRulModel(nn.Module):
+        """Window-CNN for RUL (Babu, Zhao & Li 2016 — REFERENCES #10).
+
+        Convolutions over TIME on the same backward-looking windows the
+        GRU consumes: the clean deep baseline Babu proposed before
+        sequence models, run here on the identical protocol so the
+        CNN-vs-GRU comparison is fair (Zheng 2017's ablation shape).
+        Input: (N, T, F) normalised with TRAIN-engine statistics only.
+        Output: (N,) predicted RUL (caller clips to the cap).
+        """
+
+        def __init__(self, n_features: int = 24, channels: int = 64,
+                     dropout: float = 0.2):
+            super().__init__()
+            self.body = nn.Sequential(
+                nn.Conv1d(n_features, channels, 5, padding=2),
+                nn.BatchNorm1d(channels), nn.ReLU(),
+                nn.Conv1d(channels, channels, 5, padding=2),
+                nn.BatchNorm1d(channels), nn.ReLU(),
+                nn.AdaptiveAvgPool1d(1),
+            )
+            self.head = nn.Sequential(
+                nn.Dropout(dropout),
+                nn.Linear(channels, 32), nn.ReLU(),
+                nn.Linear(32, 1),
+            )
+
+        def forward(self, x):
+            h = self.body(x.transpose(1, 2)).squeeze(-1)
+            return self.head(h).squeeze(-1)
+
 except ImportError:  # pragma: no cover — depends on environment
     TORCH_AVAILABLE = False
+
+    class WindowCNNRulModel:  # type: ignore[no-redef]
+        """UNTESTED HERE — torch is not installed (see GRURulModel)."""
+
+        def __init__(self, *args, **kwargs):
+            raise ImportError(
+                "WindowCNNRulModel is UNTESTED in this environment: "
+                "torch is not installed. Install CPU torch to use it.")
 
     class GRURulModel:  # type: ignore[no-redef]
         """UNTESTED HERE — torch is not installed in this environment."""

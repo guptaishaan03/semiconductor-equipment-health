@@ -28,3 +28,14 @@ class TestDeepWaferCNN(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(TORCH_AVAILABLE, "torch not installed in this environment")
+class TestWindowCNNRul(unittest.TestCase):
+    def test_forward_shape(self):
+        import torch
+        from src.deep_models import WindowCNNRulModel
+        m = WindowCNNRulModel(n_features=24).eval()
+        with torch.no_grad():
+            out = m(torch.zeros(3, 30, 24))
+        self.assertEqual(tuple(out.shape), (3,))
