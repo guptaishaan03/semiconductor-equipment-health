@@ -1,0 +1,56 @@
+{
+  "analogue": "C-MAPSS aero-engine analogue \u2014 NOT semiconductor data",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "per_seed": [
+    {
+      "seed": 0,
+      "rmse_cap125": 18.0517,
+      "rmse_uncapped": 19.2121,
+      "nasa": 829.8988
+    },
+    {
+      "seed": 1,
+      "rmse_cap125": 17.259,
+      "rmse_uncapped": 18.6066,
+      "nasa": 780.8162
+    },
+    {
+      "seed": 2,
+      "rmse_cap125": 17.8914,
+      "rmse_uncapped": 18.8391,
+      "nasa": 935.3105
+    }
+  ],
+  "rmse_cap125_mean": 17.73,
+  "rmse_cap125_std": 0.42,
+  "nasa_mean": 848.68,
+  "nasa_std": 78.94,
+  "rul_band_slices_seed0": {
+    "rul_le_50": {
+      "n": 33,
+      "rmse": 12.46,
+      "mean_signed_error": 3.52,
+      "n_late": 16
+    },
+    "rul_50_100": {
+      "n": 34,
+      "rmse": 24.07,
+      "mean_signed_error": 13.16,
+      "n_late": 26
+    },
+    "rul_gt_100": {
+      "n": 33,
+      "rmse": 19.15,
+      "mean_signed_error": -11.1,
+      "n_late": 12
+    }
+  },
+  "references": {
+    "rf": "RF baseline: cap125=16.89 \u00b1 0.07 NASA=733.6 (Pass 2 ranking)",
+    "gru": "GRU: cap125=17.76 \u00b1 1.28 NASA=1339.5 \u00b1 705.4 (Pass 2 ranking)"
+  }
+}
