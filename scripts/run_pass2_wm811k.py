@@ -36,7 +36,7 @@ from src.data_loading import CLASS_NAMES, load_npz  # noqa: E402
 from src.gitinfo import current_commit  # noqa: E402
 from src.metrics import confusion_matrix_data, evaluate  # noqa: E402
 from src.models import train_classical  # noqa: E402
-from src.preprocess import resize_batch, resize_wafer_map  # noqa: E402
+from src.preprocess import prep_split, resize_batch, resize_wafer_map  # noqa: E402
 from src.splits import lot_disjoint_split  # noqa: E402
 
 LEDGER = ROOT / "experiments" / "ledger.csv"
@@ -149,8 +149,8 @@ def main() -> None:
     maps = data.maps
     preds32_seed0 = None
     for size in (32, 64):
-        X = (resize_batch(maps, size=(size, size)) / 2.0).astype(np.float32)[:, None, :, :]
-        X_tr, X_te = X[tr], X[te]
+        X_tr = prep_split(maps, tr, size=(size, size))
+        X_te = prep_split(maps, te, size=(size, size))
         f1s, recalls = [], []
         partial = out.get(f"cnn{size}_partial", {})
         for seed in SEEDS:
@@ -203,7 +203,7 @@ def main() -> None:
                    "the classical row above (same split, same train, same "
                    "test). Pass 1 CNN (capped test n=5,211) was 0.6920 ± "
                    "0.0215 — indicative only.")
-        del X, X_tr, X_te
+        del X_tr, X_te
 
     # ---- error analysis on CNN32 seed 0 ----------------------------------
     pred = preds32_seed0

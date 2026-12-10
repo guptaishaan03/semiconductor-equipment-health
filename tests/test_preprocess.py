@@ -46,3 +46,18 @@ class TestResize(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPrepSplit(unittest.TestCase):
+    def test_matches_old_pattern_on_given_indices(self):
+        from src.preprocess import prep_split, resize_batch
+        rng = np.random.default_rng(0)
+        maps = [rng.integers(0, 3, size=(h, w)).astype(np.uint8)
+                for h, w in [(25, 27), (33, 33), (40, 31), (29, 29)]]
+        idxs = [2, 0]
+        got = prep_split(maps, idxs, size=(32, 32))
+        want = (resize_batch([maps[i] for i in idxs], size=(32, 32))
+                .astype(np.float32) / 2.0)[:, None, :, :]
+        self.assertEqual(got.dtype, np.float32)
+        np.testing.assert_array_equal(got, want)
+        self.assertEqual(got.shape, (2, 1, 32, 32))

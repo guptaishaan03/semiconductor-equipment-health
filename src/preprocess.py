@@ -65,3 +65,23 @@ def resize_wafer_map_maxpool(wafer_map: np.ndarray,
 def resize_batch_maxpool(maps, size: tuple[int, int] = DEFAULT_SIZE) -> np.ndarray:
     """Max-pool resize a list of wafer maps to a stacked uint8 array."""
     return np.stack([resize_wafer_map_maxpool(m, size) for m in maps]).astype(np.uint8)
+
+
+def prep_split(maps, idxs, size: tuple[int, int] = DEFAULT_SIZE,
+               maxpool: bool = False) -> np.ndarray:
+    """Resize ONLY the given map indices to a float32 (N, 1, H, W) array
+    scaled to 0 / 0.5 / 1.
+
+    Memory rule (Pass 2 post-mortem, FAILURES.md): the old pattern
+    ``(resize_batch(all_maps) / 2.0).astype(np.float32)`` resized all
+    169,684 maps and divided a uint8 array, which numpy promotes to
+    float64 — a ~5.6 GB temporary at 64x64 that OOM-killed the CNN64
+    stage repeatedly. Resizing only the split's indices and converting
+    to float32 BEFORE the (in-place) divide keeps the peak near the
+    final array size. Values are identical per map: resize is a
+    per-map deterministic operation.
+    """
+    fn = resize_batch_maxpool if maxpool else resize_batch
+    arr = fn([maps[i] for i in idxs], size=size).astype(np.float32)
+    arr /= 2.0
+    return arr[:, None, :, :]

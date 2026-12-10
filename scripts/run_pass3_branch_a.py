@@ -33,7 +33,7 @@ import run_cnn_wm811k as rcnn  # noqa: E402  (train_one_seed, stratified_cap)
 from src.data_loading import CLASS_NAMES, load_npz  # noqa: E402
 from src.gitinfo import current_commit  # noqa: E402
 from src.metrics import evaluate  # noqa: E402
-from src.preprocess import resize_batch_maxpool  # noqa: E402
+from src.preprocess import prep_split, resize_batch_maxpool  # noqa: E402
 from src.selective import coverage_risk_curve  # noqa: E402
 from src.splits import lot_disjoint_split  # noqa: E402
 
@@ -95,8 +95,8 @@ def main() -> None:
     out.update({"split_seed": SPLIT_SEED, "train_n": len(tr),
                 "test_n": len(te), "seeds": SEEDS})
 
-    X = (resize_batch_maxpool(data.maps, size=(32, 32)) / 2.0).astype(np.float32)[:, None, :, :]
-    X_tr, X_te = X[tr], X[te]
+    X_tr = prep_split(data.maps, tr, size=(32, 32), maxpool=True)
+    X_te = prep_split(data.maps, te, size=(32, 32), maxpool=True)
     f1s, recalls = [], []
     partial = out.get("cnn32_maxpool_partial", {})
     for seed in SEEDS:

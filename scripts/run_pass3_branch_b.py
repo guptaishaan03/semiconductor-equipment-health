@@ -187,8 +187,8 @@ def main() -> None:
     out.update({"split_seed": SPLIT_SEED, "train_n": len(tr),
                 "test_n": len(te), "seeds": SEEDS})
 
-    X = (resize_batch(data.maps, size=(32, 32)) / 2.0).astype(np.float32)[:, None, :, :]
-    X_tr, X_te = X[tr], X[te]
+    X_tr = prep_split(data.maps, tr, size=(32, 32))
+    X_te = prep_split(data.maps, te, size=(32, 32))
     f1s, recalls, worsts, extras = [], [], [], []
     partial = out.get("cnn32_stable_partial", {})
     for seed in SEEDS:
