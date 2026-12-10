@@ -1,0 +1,6 @@
+{
+  "split_seed": 1,
+  "train_n": 135736,
+  "test_n": 33948,
+  "rule": "test side UNTOUCHED until the final confirmation run; used exactly once; if the headline gain does not replicate here, the write-up says so"
+}
