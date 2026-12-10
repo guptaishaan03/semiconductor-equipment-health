@@ -57,3 +57,23 @@ it fires it is right (no false-alarm episodes, precision 1.0), but it
 misses most anomalous segments. That gap is the documented case for a
 learned detector in a later pass; the baseline's job was to set the
 floor and prove the per-episode harness. Full rows: experiments/ledger.csv.
+
+## Wu & Keogh (2023) four-flaw check — run 2026-12-09 (Pass 3 reread)
+
+Wu & Keogh showed popular time-series anomaly benchmarks create an
+"illusion of progress" via four flaws. Checked against SKAB as used here:
+1. **Triviality** — would a one-line statistic solve it? Partly guarded:
+   the robust z-score baseline IS close to that statistic and detects
+   only 2/10 test episodes, so the benchmark is not trivially solved by
+   it on this split. Not fully cleared: per-file triviality varies.
+2. **Unrealistic anomaly density** — PRESENT and named: 27.9% of points
+   are anomalous, far denser than real equipment monitoring. Scores here
+   must never be quoted as field expectations.
+3. **Mislabelled ground truth** — cannot be cleared from inside the
+   dataset; SKAB labels come from the testbed's own change log. Treated
+   as a stated limitation, not a verified fact.
+4. **Run-to-failure bias** — largely absent by design: SKAB episodes are
+   induced faults on a working bench, not end-of-life runs.
+Verdict: usable as a methods benchmark with flaws 2 and 3 printed next
+to any score — which is why this project reports episode detection, not
+a single F1, for SKAB.

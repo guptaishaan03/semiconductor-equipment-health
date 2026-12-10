@@ -1,0 +1,100 @@
+{
+  "protocol": "SECOM time split (identical to Pass 2 sweep); threshold 0.5 for both variants; cost_in_loss = class_weight {0:1, 1:10} during training",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "results": {
+    "logistic_regression|plain": {
+      "cost_at_10to1": {
+        "mean": 166.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.2941,
+        "std": 0.0
+      },
+      "far": {
+        "mean": 0.1549,
+        "std": 0.0
+      },
+      "gm": {
+        "mean": 0.4986,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.1482,
+        "std": 0.0
+      }
+    },
+    "logistic_regression|cost_in_loss": {
+      "cost_at_10to1": {
+        "mean": 161.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.2353,
+        "std": 0.0
+      },
+      "far": {
+        "mean": 0.1044,
+        "std": 0.0
+      },
+      "gm": {
+        "mean": 0.4591,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.1242,
+        "std": 0.0
+      }
+    },
+    "random_forest|plain": {
+      "cost_at_10to1": {
+        "mean": 170.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "far": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "gm": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.0929,
+        "std": 0.0129
+      }
+    },
+    "random_forest|cost_in_loss": {
+      "cost_at_10to1": {
+        "mean": 170.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "far": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "gm": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.0943,
+        "std": 0.0089
+      }
+    }
+  }
+}
