@@ -143,8 +143,8 @@ def train_one_seed_stable(X_tr, y_tr, X_te, seed):
     model.load_state_dict(best_state)
     Xte_t = torch.tensor(X_te, dtype=torch.float32)
     preds, proba = predict(Xte_t, with_proba=True)
-    return preds, {"best_epoch": best_epoch, "val_macro_f1": best_f1,
-                   "test_proba": proba}
+    return preds, proba, {"best_epoch": best_epoch,
+                          "val_macro_f1": best_f1}
 
 
 def ledger_row(config, mean, std, conclusion):
@@ -199,15 +199,12 @@ def main() -> None:
             print(f"[P3-B] seed={seed}: already recorded "
                   f"(macro-F1={e['macro_f1']}), skipping", flush=True)
             continue
-        pred, info = train_one_seed_stable(X_tr, y_tr, X_te, seed)
-        if seed == 0 and "test_proba" in info:
+        pred, proba, info = train_one_seed_stable(X_tr, y_tr, X_te, seed)
+        if seed == 0:
             np.savez(ROOT / "data" / "processed" /
                      "pass3_b_seed0_probs.npz",
-                     pred=pred, proba=info.pop("test_proba"),
-                     test_idx=np.array(te))
-            out["coverage_risk_seed0"] = coverage_risk_curve(
-                y_te, np.load(ROOT / "data" / "processed" /
-                              "pass3_b_seed0_probs.npz")["proba"])
+                     pred=pred, proba=proba, test_idx=np.array(te))
+            out["coverage_risk_seed0"] = coverage_risk_curve(y_te, proba)
         res = evaluate(y_te, pred)
         rec = [res["per_class_recall"][n] for n in CLASS_NAMES]
         f1s.append(res["macro_f1"]); recalls.append(rec)
