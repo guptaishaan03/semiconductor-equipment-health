@@ -1,23 +1,25 @@
 # Semiconductor Equipment Health — Deep Learning Rebuild
 
+[![CI](https://github.com/guptaishaan03/semiconductor-equipment-health/actions/workflows/ci.yml/badge.svg)](https://github.com/guptaishaan03/semiconductor-equipment-health/actions/workflows/ci.yml)
+
 **One line:** classify wafer-map defect patterns (WM-811K, 9 classes) with a
 small deep learning model — evaluated honestly, with a lot-disjoint split that
 none of the standard papers use.
 
-> Status: **Pass 1 — real-data headline run done (v1.0); multi-seed,
-> error-analysis, audit and git-traceability follow-ups done (v1.1+).**
-> The full path (load → dedupe → both splits → classical baseline →
-> evaluate → ledger) runs on SYNTHETIC wafer maps and on five real
-> datasets (WM-811K, SECOM, C-MAPSS analogue, SKAB, TEP). The real
-> WM-811K run is the Pass 1 headline — see v1.0 in the snapshot log.
-> The first deep models (wafer CNN, C-MAPSS GRU) were honestly compared
-> against the classical baselines and both lost at this scale; see the
-> snapshot log and `FAILURES.md`. All numbers marked SYNTHETIC are
-> pipeline proof only, not results. The MIR Lab WM-811K pickle was
-> loaded only after Ishaan's explicit approval, with its SHA-256
-> re-verified before loading (`docs/DATA_CARD_WM811K.md`). Staging is
-> now a local git repo — ledger rows from the first commit on carry a
-> real commit hash (`docs/TRACEABILITY.md`). Proposal and metrics were
+> Status: **Pass 2 in progress (2026-12-09) — the evaluation-fix pass.**
+> Pass 1 (v1.0–v1.2, snapshot log below) built the foundation on five real
+> datasets. Pass 2 reread the papers and fixed how results are judged
+> (`docs/PASS2_REREAD.md`); interim record in `docs/PASS2_PROGRESS.md`.
+> Landed so far, all on strict identical protocols (lot-disjoint split,
+> full test set, 3 seeds): WM-811K classical macro-F1 **0.6079** vs CNN
+> 32×32 **0.6426 ± 0.0862** — the CNN's mean wins, its weak class rotates
+> by seed (diagnosed as training instability, now a Pass 3 target);
+> SECOM cost-based threshold sweep **killed** (train-chosen alarm points
+> do not transfer under drift); C-MAPSS (aero-engine analogue) model
+> ranking **flips with the metric** — random forest wins both, GRU vs
+> ridge swap places between RMSE and the NASA score. Still running:
+> the 64×64 resize ablation + WM-811K error analysis. Pass 3 is planned
+> and pre-built (`docs/PASS3_PLAN.md`). Proposal and metrics were
 > fixed before training: see `docs/PROPOSAL.md`.
 
 ## Why this project exists
