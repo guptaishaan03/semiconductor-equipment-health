@@ -1,0 +1,1089 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ratios": [
+    10,
+    5
+  ],
+  "results": {
+    "logistic_regression|cost_10to1": {
+      "pr_auc": [
+        0.1482,
+        0.0
+      ],
+      "recall_at_threshold": [
+        0.2941,
+        0.0
+      ],
+      "false_alarm_rate_at_threshold": [
+        0.1717,
+        0.0
+      ],
+      "geometric_mean": [
+        0.4936,
+        0.0
+      ],
+      "test_cost_at_10to1": [
+        171.0,
+        0.0
+      ]
+    },
+    "logistic_regression|cost_5to1": {
+      "pr_auc": [
+        0.1482,
+        0.0
+      ],
+      "recall_at_threshold": [
+        0.1176,
+        0.0
+      ],
+      "false_alarm_rate_at_threshold": [
+        0.0438,
+        0.0
+      ],
+      "geometric_mean": [
+        0.3354,
+        0.0
+      ],
+      "test_cost_at_10to1": [
+        163.0,
+        0.0
+      ]
+    },
+    "logistic_regression|default_0.5": {
+      "pr_auc": [
+        0.1482,
+        0.0
+      ],
+      "recall_at_threshold": [
+        0.2941,
+        0.0
+      ],
+      "false_alarm_rate_at_threshold": [
+        0.1549,
+        0.0
+      ],
+      "geometric_mean": [
+        0.4986,
+        0.0
+      ],
+      "test_cost_at_10to1": [
+        166.0,
+        0.0
+      ]
+    },
+    "logistic_regression|far5_train": {
+      "pr_auc": [
+        0.1482,
+        0.0
+      ],
+      "recall_at_threshold": [
+        0.0588,
+        0.0
+      ],
+      "false_alarm_rate_at_threshold": [
+        0.0168,
+        0.0
+      ],
+      "geometric_mean": [
+        0.2405,
+        0.0
+      ],
+      "test_cost_at_10to1": [
+        165.0,
+        0.0
+      ]
+    },
+    "random_forest|cost_10to1": {
+      "pr_auc": [
+        0.0929,
+        0.0128
+      ],
+      "recall_at_threshold": [
+        0.0,
+        0.0
+      ],
+      "false_alarm_rate_at_threshold": [
+        0.0,
+        0.0
+      ],
+      "geometric_mean": [
+        0.0,
+        0.0
+      ],
+      "test_cost_at_10to1": [
+        170.0,
+        0.0
+      ]
+    },
+    "random_forest|cost_5to1": {
+      "pr_auc": [
+        0.0929,
+        0.0128
+      ],
+      "recall_at_threshold": [
+        0.0,
+        0.0
+      ],
+      "false_alarm_rate_at_threshold": [
+        0.0,
+        0.0
+      ],
+      "geometric_mean": [
+        0.0,
+        0.0
+      ],
+      "test_cost_at_10to1": [
+        170.0,
+        0.0
+      ]
+    },
+    "random_forest|default_0.5": {
+      "pr_auc": [
+        0.0929,
+        0.0128
+      ],
+      "recall_at_threshold": [
+        0.0,
+        0.0
+      ],
+      "false_alarm_rate_at_threshold": [
+        0.0,
+        0.0
+      ],
+      "geometric_mean": [
+        0.0,
+        0.0
+      ],
+      "test_cost_at_10to1": [
+        170.0,
+        0.0
+      ]
+    },
+    "random_forest|far5_train": {
+      "pr_auc": [
+        0.0929,
+        0.0128
+      ],
+      "recall_at_threshold": [
+        0.1647,
+        0.0767
+      ],
+      "false_alarm_rate_at_threshold": [
+        0.0815,
+        0.0125
+      ],
+      "geometric_mean": [
+        0.3782,
+        0.097
+      ],
+      "test_cost_at_10to1": [
+        166.2,
+        9.6281
+      ]
+    }
+  },
+  "per_seed": {
+    "logistic_regression|default_0.5": [
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1549,
+        "geometric_mean": 0.4986,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            251,
+            46
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.8153,
+        "n_test": 314,
+        "test_cost_at_10to1": 166,
+        "test_fn": 12
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1549,
+        "geometric_mean": 0.4986,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            251,
+            46
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.8153,
+        "n_test": 314,
+        "test_cost_at_10to1": 166,
+        "test_fn": 12
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1549,
+        "geometric_mean": 0.4986,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            251,
+            46
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.8153,
+        "n_test": 314,
+        "test_cost_at_10to1": 166,
+        "test_fn": 12
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1549,
+        "geometric_mean": 0.4986,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            251,
+            46
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.8153,
+        "n_test": 314,
+        "test_cost_at_10to1": 166,
+        "test_fn": 12
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1549,
+        "geometric_mean": 0.4986,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            251,
+            46
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.8153,
+        "n_test": 314,
+        "test_cost_at_10to1": 166,
+        "test_fn": 12
+      }
+    ],
+    "logistic_regression|far5_train": [
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.844783,
+        "recall_at_threshold": 0.0588,
+        "false_alarm_rate_at_threshold": 0.0168,
+        "geometric_mean": 0.2405,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            292,
+            5
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "accuracy_secondary": 0.9331,
+        "n_test": 314,
+        "test_cost_at_10to1": 165,
+        "test_fn": 16
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.844783,
+        "recall_at_threshold": 0.0588,
+        "false_alarm_rate_at_threshold": 0.0168,
+        "geometric_mean": 0.2405,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            292,
+            5
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "accuracy_secondary": 0.9331,
+        "n_test": 314,
+        "test_cost_at_10to1": 165,
+        "test_fn": 16
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.844783,
+        "recall_at_threshold": 0.0588,
+        "false_alarm_rate_at_threshold": 0.0168,
+        "geometric_mean": 0.2405,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            292,
+            5
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "accuracy_secondary": 0.9331,
+        "n_test": 314,
+        "test_cost_at_10to1": 165,
+        "test_fn": 16
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.844783,
+        "recall_at_threshold": 0.0588,
+        "false_alarm_rate_at_threshold": 0.0168,
+        "geometric_mean": 0.2405,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            292,
+            5
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "accuracy_secondary": 0.9331,
+        "n_test": 314,
+        "test_cost_at_10to1": 165,
+        "test_fn": 16
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.844783,
+        "recall_at_threshold": 0.0588,
+        "false_alarm_rate_at_threshold": 0.0168,
+        "geometric_mean": 0.2405,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            292,
+            5
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "accuracy_secondary": 0.9331,
+        "n_test": 314,
+        "test_cost_at_10to1": 165,
+        "test_fn": 16
+      }
+    ],
+    "logistic_regression|cost_10to1": [
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.471937,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1717,
+        "geometric_mean": 0.4936,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            246,
+            51
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.7994,
+        "n_test": 314,
+        "test_cost_at_10to1": 171,
+        "test_fn": 12
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.471937,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1717,
+        "geometric_mean": 0.4936,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            246,
+            51
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.7994,
+        "n_test": 314,
+        "test_cost_at_10to1": 171,
+        "test_fn": 12
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.471937,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1717,
+        "geometric_mean": 0.4936,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            246,
+            51
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.7994,
+        "n_test": 314,
+        "test_cost_at_10to1": 171,
+        "test_fn": 12
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.471937,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1717,
+        "geometric_mean": 0.4936,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            246,
+            51
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.7994,
+        "n_test": 314,
+        "test_cost_at_10to1": 171,
+        "test_fn": 12
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.471937,
+        "recall_at_threshold": 0.2941,
+        "false_alarm_rate_at_threshold": 0.1717,
+        "geometric_mean": 0.4936,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            246,
+            51
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "accuracy_secondary": 0.7994,
+        "n_test": 314,
+        "test_cost_at_10to1": 171,
+        "test_fn": 12
+      }
+    ],
+    "logistic_regression|cost_5to1": [
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.728198,
+        "recall_at_threshold": 0.1176,
+        "false_alarm_rate_at_threshold": 0.0438,
+        "geometric_mean": 0.3354,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            284,
+            13
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "accuracy_secondary": 0.9108,
+        "n_test": 314,
+        "test_cost_at_10to1": 163,
+        "test_fn": null
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.728198,
+        "recall_at_threshold": 0.1176,
+        "false_alarm_rate_at_threshold": 0.0438,
+        "geometric_mean": 0.3354,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            284,
+            13
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "accuracy_secondary": 0.9108,
+        "n_test": 314,
+        "test_cost_at_10to1": 163,
+        "test_fn": null
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.728198,
+        "recall_at_threshold": 0.1176,
+        "false_alarm_rate_at_threshold": 0.0438,
+        "geometric_mean": 0.3354,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            284,
+            13
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "accuracy_secondary": 0.9108,
+        "n_test": 314,
+        "test_cost_at_10to1": 163,
+        "test_fn": null
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.728198,
+        "recall_at_threshold": 0.1176,
+        "false_alarm_rate_at_threshold": 0.0438,
+        "geometric_mean": 0.3354,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            284,
+            13
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "accuracy_secondary": 0.9108,
+        "n_test": 314,
+        "test_cost_at_10to1": 163,
+        "test_fn": null
+      },
+      {
+        "pr_auc": 0.1482,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.728198,
+        "recall_at_threshold": 0.1176,
+        "false_alarm_rate_at_threshold": 0.0438,
+        "geometric_mean": 0.3354,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            284,
+            13
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "accuracy_secondary": 0.9108,
+        "n_test": 314,
+        "test_cost_at_10to1": 163,
+        "test_fn": null
+      }
+    ],
+    "random_forest|default_0.5": [
+      {
+        "pr_auc": 0.1014,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      },
+      {
+        "pr_auc": 0.0941,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      },
+      {
+        "pr_auc": 0.08,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      },
+      {
+        "pr_auc": 0.1089,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      },
+      {
+        "pr_auc": 0.0801,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.5,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      }
+    ],
+    "random_forest|far5_train": [
+      {
+        "pr_auc": 0.1014,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.19,
+        "recall_at_threshold": 0.2353,
+        "false_alarm_rate_at_threshold": 0.0976,
+        "geometric_mean": 0.4608,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            268,
+            29
+          ],
+          [
+            13,
+            4
+          ]
+        ],
+        "accuracy_secondary": 0.8662,
+        "n_test": 314,
+        "test_cost_at_10to1": 159,
+        "test_fn": 13
+      },
+      {
+        "pr_auc": 0.0941,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.193333,
+        "recall_at_threshold": 0.1765,
+        "false_alarm_rate_at_threshold": 0.0774,
+        "geometric_mean": 0.4035,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            274,
+            23
+          ],
+          [
+            14,
+            3
+          ]
+        ],
+        "accuracy_secondary": 0.8822,
+        "n_test": 314,
+        "test_cost_at_10to1": 163,
+        "test_fn": 14
+      },
+      {
+        "pr_auc": 0.08,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.19,
+        "recall_at_threshold": 0.1176,
+        "false_alarm_rate_at_threshold": 0.0741,
+        "geometric_mean": 0.33,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            275,
+            22
+          ],
+          [
+            15,
+            2
+          ]
+        ],
+        "accuracy_secondary": 0.8822,
+        "n_test": 314,
+        "test_cost_at_10to1": 172,
+        "test_fn": 15
+      },
+      {
+        "pr_auc": 0.1089,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.186667,
+        "recall_at_threshold": 0.2353,
+        "false_alarm_rate_at_threshold": 0.0909,
+        "geometric_mean": 0.4625,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            270,
+            27
+          ],
+          [
+            13,
+            4
+          ]
+        ],
+        "accuracy_secondary": 0.8726,
+        "n_test": 314,
+        "test_cost_at_10to1": 157,
+        "test_fn": 13
+      },
+      {
+        "pr_auc": 0.0801,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.193333,
+        "recall_at_threshold": 0.0588,
+        "false_alarm_rate_at_threshold": 0.0673,
+        "geometric_mean": 0.2342,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            277,
+            20
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "accuracy_secondary": 0.8854,
+        "n_test": 314,
+        "test_cost_at_10to1": 180,
+        "test_fn": 16
+      }
+    ],
+    "random_forest|cost_10to1": [
+      {
+        "pr_auc": 0.1014,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.993333,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      },
+      {
+        "pr_auc": 0.0941,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.996667,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      },
+      {
+        "pr_auc": 0.08,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.993333,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      },
+      {
+        "pr_auc": 0.1089,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.993333,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      },
+      {
+        "pr_auc": 0.0801,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.99,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": 17
+      }
+    ],
+    "random_forest|cost_5to1": [
+      {
+        "pr_auc": 0.1014,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.993333,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": null
+      },
+      {
+        "pr_auc": 0.0941,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.996667,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": null
+      },
+      {
+        "pr_auc": 0.08,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.993333,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": null
+      },
+      {
+        "pr_auc": 0.1089,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.993333,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": null
+      },
+      {
+        "pr_auc": 0.0801,
+        "pr_auc_no_skill_baseline": 0.0541,
+        "threshold": 0.99,
+        "recall_at_threshold": 0.0,
+        "false_alarm_rate_at_threshold": 0.0,
+        "geometric_mean": 0.0,
+        "confusion_matrix [[TN,FP],[FN,TP]]": [
+          [
+            297,
+            0
+          ],
+          [
+            17,
+            0
+          ]
+        ],
+        "accuracy_secondary": 0.9459,
+        "n_test": 314,
+        "test_cost_at_10to1": 170,
+        "test_fn": null
+      }
+    ]
+  }
+}

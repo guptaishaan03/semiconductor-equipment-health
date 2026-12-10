@@ -1,0 +1,80 @@
+{
+  "analogue": "C-MAPSS aero-engine ANALOGUE (not semiconductor data)",
+  "models": {
+    "ridge": {
+      "rmse_cap125": [
+        18.48,
+        0.0
+      ],
+      "rmse_uncapped": [
+        19.87,
+        0.0
+      ],
+      "nasa": [
+        819.0,
+        0.0
+      ],
+      "nasa_per_seed": [
+        818.9716311866272,
+        818.9716311866272,
+        818.9716311866272
+      ]
+    },
+    "random_forest": {
+      "rmse_cap125": [
+        16.89,
+        0.07
+      ],
+      "rmse_uncapped": [
+        18.03,
+        0.05
+      ],
+      "nasa": [
+        733.6,
+        27.5
+      ],
+      "nasa_per_seed": [
+        702.0505372118838,
+        745.7692398404901,
+        752.9197011592578
+      ]
+    },
+    "gru": {
+      "rmse_cap125": [
+        17.76,
+        1.28
+      ],
+      "rmse_uncapped": [
+        18.73,
+        1.2
+      ],
+      "nasa": [
+        1339.5,
+        705.4
+      ],
+      "nasa_per_seed": [
+        2122.7694,
+        754.294,
+        1141.334
+      ]
+    },
+    "constant": {
+      "rmse_cap125": 41.573304573636385,
+      "rmse_uncapped": 42.741126397795995,
+      "nasa": 29639.79692687586
+    }
+  },
+  "ranking": {
+    "by_rmse_cap125": [
+      "random_forest",
+      "gru",
+      "ridge"
+    ],
+    "by_nasa_score": [
+      "random_forest",
+      "ridge",
+      "gru"
+    ],
+    "ranking_changes": true
+  }
+}
