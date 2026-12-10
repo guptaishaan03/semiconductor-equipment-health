@@ -92,13 +92,33 @@ def main() -> None:
           f"FULL test n={len(te)}", flush=True)
     y_tr, y_te = y[tr], y[te]
 
-    out = {"split_seed": SPLIT_SEED, "train_n": len(tr), "test_n": len(te),
-           "seeds": SEEDS}
+    # Resume across relaunches (fixed 2026-12-09, Pass 2 monitor finding):
+    # the original code built `out` fresh and overwrote the results file
+    # after the classical stage, wiping cnn*_partial checkpoints from any
+    # previous run. Loading the existing file first makes the per-seed
+    # checkpoints below survive process kills, as designed.
+    _results_path = ROOT / "experiments" / "pass2_wm811k.json"
+    if _results_path.exists():
+        out = json.loads(_results_path.read_text())
+        print("[P2-WM] resuming from existing pass2_wm811k.json "
+              f"(keys: {sorted(out.keys())})", flush=True)
+    else:
+        out = {}
+    out.update({"split_seed": SPLIT_SEED, "train_n": len(tr),
+                "test_n": len(te), "seeds": SEEDS})
 
     # ---- classical on identical train/test -------------------------------
+    if "classical" in out:
+        print("[P2-WM] classical already recorded "
+              f"({out['classical']['mean']} ± {out['classical']['std']}), "
+              "skipping", flush=True)
+        m, s = out["classical"]["mean"], out["classical"]["std"]
+        seed_iter = []
+    else:
+        seed_iter = SEEDS
     X_feat = np.load(ROOT / "data" / "features_wm811k.npz")["X"]
     f1s, recalls = [], []
-    for seed in SEEDS:
+    for seed in seed_iter:
         model = train_classical(X_feat[tr], y_tr, kind="logreg", seed=seed)
         pred = model.predict(X_feat[te])
         res = evaluate(y_te, pred)
@@ -106,8 +126,9 @@ def main() -> None:
         recalls.append([res["per_class_recall"][n] for n in CLASS_NAMES])
         print(f"[P2-WM] classical seed={seed}: macro-F1={res['macro_f1']}",
               flush=True)
-    m, s = ms(f1s)
-    out["classical"] = {"macro_f1_per_seed": f1s, "mean": m, "std": s,
+    if seed_iter:
+        m, s = ms(f1s)
+        out["classical"] = {"macro_f1_per_seed": f1s, "mean": m, "std": s,
                         "per_class_recall_mean": {
                             n: round(float(np.mean([r[i] for r in recalls])), 4)
                             for i, n in enumerate(CLASS_NAMES)}}
