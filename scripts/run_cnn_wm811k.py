@@ -32,6 +32,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.data_loading import CLASS_NAMES, load_npz  # noqa: E402
+from src.gitinfo import current_commit  # noqa: E402
 from src.metrics import evaluate  # noqa: E402
 from src.preprocess import resize_batch  # noqa: E402
 from src.splits import lot_disjoint_split  # noqa: E402
@@ -59,7 +60,7 @@ def stratified_cap(idxs, y, cap, rng):
     return out
 
 
-def train_one_seed(X_tr, y_tr, X_te, seed):
+def train_one_seed(X_tr, y_tr, X_te, seed, return_proba: bool = False):
     import torch
     from torch import nn
 
@@ -87,11 +88,16 @@ def train_one_seed(X_tr, y_tr, X_te, seed):
             loss.backward()
             opt.step()
     model.eval()
-    preds = []
+    preds, probs = [], []
     Xte_t = torch.tensor(X_te, dtype=torch.float32)
     with torch.no_grad():
         for i in range(0, len(Xte_t), 256):
-            preds.append(model(Xte_t[i:i + 256]).argmax(dim=1).numpy())
+            logits = model(Xte_t[i:i + 256])
+            preds.append(logits.argmax(dim=1).numpy())
+            if return_proba:
+                probs.append(torch.softmax(logits, dim=1).numpy())
+    if return_proba:
+        return np.concatenate(preds), np.concatenate(probs)
     return np.concatenate(preds)
 
 
@@ -155,7 +161,7 @@ def main() -> None:
     hardware = (f"{platform.system()} {platform.machine()}, "
                 f"python {platform.python_version()}, CPU torch")
     row = {
-        "date": str(date.today()), "commit": "local-staging",
+        "date": str(date.today()), "commit": current_commit(),
         "data_version": DATA_VERSION, "split": "lot_disjoint",
         "config": (f"scripts/run_cnn_wm811k.py; model=SmallWaferCNN; "
                    f"epochs={EPOCHS}; batch=64; Adam lr=1e-3; resize 32x32 "
@@ -178,7 +184,7 @@ def main() -> None:
             f"CPU compute (train cap {TRAIN_CAP_PER_CLASS}/class, test cap "
             f"{TEST_CAP_PER_CLASS}/class, stratified, drawn after the "
             f"split) — NOT full-set; classical baseline is the full-set "
-            f"number. commit=local-staging, no git repo yet."),
+            f"number. commit={current_commit()}."),
     }
     write_header = not LEDGER.exists() or LEDGER.stat().st_size == 0
     with open(LEDGER, "a", newline="") as fh:

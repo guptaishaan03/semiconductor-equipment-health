@@ -38,6 +38,7 @@ from src.data_loading import CLASS_NAMES, load_npz  # noqa: E402
 from src.gitinfo import current_commit  # noqa: E402
 from src.metrics import evaluate  # noqa: E402
 from src.preprocess import resize_batch  # noqa: E402
+from src.selective import coverage_risk_curve  # noqa: E402
 from src.splits import lot_disjoint_split  # noqa: E402
 
 LEDGER = ROOT / "experiments" / "ledger.csv"
@@ -107,12 +108,17 @@ def train_one_seed_stable(X_tr, y_tr, X_te, seed):
     Xval_t = torch.tensor(X_val, dtype=torch.float32)
     n = len(Xtr_t)
 
-    def predict(X_t):
+    def predict(X_t, with_proba=False):
         model.eval()
-        out = []
+        out, probs = [], []
         with torch.no_grad():
             for i in range(0, len(X_t), 256):
-                out.append(model(X_t[i:i + 256]).argmax(dim=1).numpy())
+                logits = model(X_t[i:i + 256])
+                out.append(logits.argmax(dim=1).numpy())
+                if with_proba:
+                    probs.append(torch.softmax(logits, dim=1).numpy())
+        if with_proba:
+            return np.concatenate(out), np.concatenate(probs)
         return np.concatenate(out)
 
     best_f1, best_state, best_epoch, bad = -1.0, None, -1, 0
@@ -136,7 +142,9 @@ def train_one_seed_stable(X_tr, y_tr, X_te, seed):
                 break
     model.load_state_dict(best_state)
     Xte_t = torch.tensor(X_te, dtype=torch.float32)
-    return predict(Xte_t), {"best_epoch": best_epoch, "val_macro_f1": best_f1}
+    preds, proba = predict(Xte_t, with_proba=True)
+    return preds, {"best_epoch": best_epoch, "val_macro_f1": best_f1,
+                   "test_proba": proba}
 
 
 def ledger_row(config, mean, std, conclusion):
@@ -192,6 +200,14 @@ def main() -> None:
                   f"(macro-F1={e['macro_f1']}), skipping", flush=True)
             continue
         pred, info = train_one_seed_stable(X_tr, y_tr, X_te, seed)
+        if seed == 0 and "test_proba" in info:
+            np.savez(ROOT / "data" / "processed" /
+                     "pass3_b_seed0_probs.npz",
+                     pred=pred, proba=info.pop("test_proba"),
+                     test_idx=np.array(te))
+            out["coverage_risk_seed0"] = coverage_risk_curve(
+                y_te, np.load(ROOT / "data" / "processed" /
+                              "pass3_b_seed0_probs.npz")["proba"])
         res = evaluate(y_te, pred)
         rec = [res["per_class_recall"][n] for n in CLASS_NAMES]
         f1s.append(res["macro_f1"]); recalls.append(rec)

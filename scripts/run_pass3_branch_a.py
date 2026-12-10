@@ -34,6 +34,7 @@ from src.data_loading import CLASS_NAMES, load_npz  # noqa: E402
 from src.gitinfo import current_commit  # noqa: E402
 from src.metrics import evaluate  # noqa: E402
 from src.preprocess import resize_batch_maxpool  # noqa: E402
+from src.selective import coverage_risk_curve  # noqa: E402
 from src.splits import lot_disjoint_split  # noqa: E402
 
 LEDGER = ROOT / "experiments" / "ledger.csv"
@@ -105,7 +106,13 @@ def main() -> None:
             print(f"[P3-A] seed={seed}: already recorded "
                   f"(macro-F1={partial[str(seed)]['macro_f1']}), skipping", flush=True)
             continue
-        pred = rcnn.train_one_seed(X_tr, y_tr, X_te, seed)
+        pred, proba = rcnn.train_one_seed(X_tr, y_tr, X_te, seed,
+                                          return_proba=True)
+        if seed == 0:
+            np.savez(ROOT / "data" / "processed" /
+                     "pass3_a_seed0_probs.npz",
+                     pred=pred, proba=proba, test_idx=np.array(te))
+            out["coverage_risk_seed0"] = coverage_risk_curve(y_te, proba)
         res = evaluate(y_te, pred)
         f1s.append(res["macro_f1"])
         recalls.append([res["per_class_recall"][n] for n in CLASS_NAMES])
