@@ -37,7 +37,7 @@ import run_cnn_wm811k as rcnn  # noqa: E402  (stratified_cap)
 from src.data_loading import CLASS_NAMES, load_npz  # noqa: E402
 from src.gitinfo import current_commit  # noqa: E402
 from src.metrics import evaluate  # noqa: E402
-from src.preprocess import resize_batch  # noqa: E402
+from src.preprocess import prep_split, resize_batch  # noqa: E402
 from src.selective import coverage_risk_curve  # noqa: E402
 from src.splits import lot_disjoint_split  # noqa: E402
 
