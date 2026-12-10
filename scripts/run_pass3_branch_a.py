@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from run_cnn_wm811k import SmallWaferCNN  # noqa: E402
+from src.models import SmallWaferCNN  # noqa: E402
 from run_pass2_wm811k import load_deduped, lot_disjoint_split, stratified_cap  # noqa: E402
 from src import gitinfo  # noqa: E402
 from src.data_loading import CLASS_NAMES  # noqa: E402
