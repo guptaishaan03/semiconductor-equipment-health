@@ -154,3 +154,36 @@ One entry per failure. Copy the template:
 
 ## Pass 2 — CNN64 stage OOM (root-caused 2026-12-10)
 The 64x64 stage died on every attempt while 32x32 always completed. Cause was NOT the model: the prep line `(resize_batch(all 169,684 maps) / 2.0).astype(np.float32)` divided a uint8 array, which numpy promotes to float64 — a ~5.6 GB temporary at 64x64 (~1.4 GB at 32x32, survivable). Fix: `src/preprocess.py::prep_split` resizes only the split's indices, converts to float32 first, divides in place. Same fix applied to both Pass 3 runners before their first run. Observed effect: stage RSS ~3.7 GB → ~2.0 GB. Lesson: check dtype promotion on every whole-dataset arithmetic line; resize only what the split uses.
+
+---
+
+## 2026-12-10 — SECOM: cost-chosen thresholds do NOT beat the old rules on the time split (Pass 2, KILLED)
+
+- **Hypothesis:** choosing the SECOM alarm threshold on TRAIN by cost (a missed fail costing 10× or 5× a false alarm) would beat the Pass 1 rules (default 0.5, train-set 5%-FAR point) on the time split, where 35 of 42 RF errors were borderline scores.
+- **What was tried:** `scripts/run_pass2_secom_sweep.py` — same pipelines and time split as Pass 1, threshold swept over TRAIN scores only, evaluated once on test; logreg + random forest × {cost_10to1, cost_5to1, default_0.5, far5_train}, 5 seeds. Full numbers: `experiments/pass2_secom_sweep.json`.
+- **Result:** cost-chosen thresholds did **not** beat the old rules for either model. For random forest the train-optimal cost threshold caught **zero of the 17 test fails** (recall 0.0 at both cost ratios; test cost 170.0 — the all-missed-fails cost). Logreg cost_10to1: recall 0.2941, test cost 171.0 vs default_0.5 cost 166.0; cost_5to1 was worse still (recall 0.1176, cost 163.0 only because it fired less). PR-AUC is unchanged by threshold choice (logreg 0.1482, RF 0.0929 ± 0.0128) — the ranking survives, the operating point does not.
+- **Why it likely failed:** SECOM's fail rate drifts ~4× across the timeline (Q1 13.5% → Q3 3.3%), so a threshold that is cost-optimal on old train scores is calibrated to a process that no longer exists by test time. Train-chosen operating points don't transfer under drift. (Explanation, consistent with the Pass 1 finding that the train-set 5%-FAR point also failed to transfer.)
+- **What it ruled out:** any fixed operating point chosen once on historical data — by cost, by FAR target, or by default — as a deployable SECOM alarm line.
+- **Next decision:** KILLED as a method. Standing rule: an alarm threshold must be re-checked/re-set from recent data as the process drifts, and every operating-point claim prints target, achieved FAR, and split (already the rule from the Pass 1 entry above).
+
+---
+
+## 2026-12-10 — WM-811K: 64×64 input does NOT fix Loc/Scratch — resize hypothesis KILLED (Pass 2)
+
+- **Hypothesis:** the CNN misses thin Scratch and small Loc patterns because resizing wafer maps to 32×32 destroys them; training at 64×64 would preserve the failed dies and lift Loc/Scratch recall and overall macro-F1.
+- **What was tried:** `scripts/run_pass2_wm811k.py` strict head-to-head — identical lot-disjoint split (seed 0), identical train cap (16,930), FULL test set (33,949 maps), SmallWaferCNN at 32×32 vs 64×64, 3 seeds each, plus a direct resize-destruction measurement (failed-die survival through each resize). Full record: `experiments/pass2_wm811k.json`, analysis in `docs/PASS2_ERROR_ANALYSIS_WM811K.md`.
+- **Result:** CNN32 macro-F1 **0.6426 ± 0.0862** vs CNN64 **0.5400 ± 0.1971** — 64×64 is *worse on mean and far less stable* (seed 2 collapsed to 0.3124, None recall 0.0004). Loc recall fell 0.3689 → 0.2391; Scratch rose only slightly, 0.3822 → 0.4185. The destruction measurement also refutes the premise as stated: **0% of Scratch/Loc maps lose all failed dies at either size** — but at 32×32 the surviving signal thins to under one die on average (Scratch 0.72, Loc 0.89 surviving dies vs 2.90 / 3.56 at 64×64). More surviving signal at 64×64 did not convert into recall.
+- **Why it likely failed:** the binding constraint is training instability, not input resolution — the weak class rotates by seed at 32×32 (seed 0 sacrifices Scratch, seed 1 Loc, seed 2 None), and at 64×64 one seed collapses outright. Separately, the seed-0 error analysis shows Loc/Scratch errors are dominated by predicting **None** (Loc: 253 of 386 errors; Scratch: 169 of 229), i.e. missed defects, not Loc↔Scratch confusion.
+- **What it ruled out:** raising input resolution as the fix for the weak classes, and "resize destroys the scratches" as the explanation for low Scratch recall.
+- **Next decision:** KILLED. Pass 3 direction (already in the plan): stabilise training (validation anchor) and report per-seed worst-class recall; attack the None-sink failure mode directly rather than via resolution.
+
+---
+
+## 2026-12-10 — C-MAPSS: model ranking by RMSE picks the wrong second place — NASA-score selection CONFIRMED (Pass 2)
+
+- **Hypothesis:** selecting the C-MAPSS model by capped RMSE and by the official NASA asymmetric score would rank the same models, so RMSE selection was safe.
+- **What was tried:** `scripts/run_pass2_cmapss_nasa.py` — Pass 1 models unchanged (ridge / random forest / GRU, RUL cap 125, 3 seeds, official FD001 test), ranked by both metrics. Full record: `experiments/pass2_cmapss_nasa.json`. (Aero-engine ANALOGUE data, not semiconductor data.)
+- **Result:** ranking **changes with the metric** (`ranking_changes: true`). By capped RMSE: random forest (16.89 ± 0.07) > GRU (17.76 ± 1.28) > ridge (18.48 ± 0.0). By NASA score: random forest (733.6 ± 27.5) > ridge (819.0 ± 0.0) > GRU (1339.5 ± 705.4). Random forest wins both; second place flips — the GRU's occasional badly-late predictions, which RMSE tolerates, are exactly what the NASA score punishes, and its ±705 spread shows the instability.
+- **Why it likely failed (the RMSE-selection assumption):** RMSE is symmetric; the operational cost of a late RUL prediction is not. A symmetric metric cannot see the failure mode the deployment metric punishes.
+- **What it ruled out:** model selection on C-MAPSS by RMSE alone.
+- **Next decision:** CONFIRMED — select by the NASA asymmetric score (the metric that matches the cost), report RMSE beside it. Choosing the metric is choosing the model.
