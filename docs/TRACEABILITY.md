@@ -12,6 +12,15 @@ not exist yet.
 | 1 | `cb058613e10f8d7c70b9efd190d1e6538f25d09f` | `cb05861` | 2026-12-09 | Pass 1: multi-dataset deep learning foundation (WM-811K/SECOM/C-MAPSS/SKAB/TEP, audit-fixed) |
 | 2 | `bdca0ec3ec3ce433ac9a35f79f70e11368c66cb5` | `bdca0ec` | 2026-12-09 | Audit follow-ups: git-aware ledger, README snapshots, error-analysis raw artifact |
 
+**Pass 2 close-out commit (2026-12-10):** following the same pattern as
+commit 2's note below — a commit cannot contain its own hash, so the
+Pass 2 close-out commit's hash is recorded here by the small commit that
+follows it:
+
+- Pass 2 close-out full hash: `f065245ef76fef36ac60fc8a9119a55f301c1e6a`
+- Pass 2 close-out short hash: `f065245`
+- Subject: "Pass 2: reread fixes — strict head-to-head, resize ablation, SECOM cost sweep, C-MAPSS NASA selection" — contains `experiments/pass2_wm811k.json` (the final CNN64 + error-analysis results), `docs/PASS2_ERROR_ANALYSIS_WM811K.md`, the Pass 2 FAILURES.md entries, the README v1.3 snapshot, and the ledger rows the runners appended. (Intermediate Pass 2 / Pass 3 workstream commits between commit 2 and this one are in `git log`; this file records the milestone commits.)
+
 **Note on commit 2's hash:** a commit cannot contain its own hash, so
 commit 2's full/short hash is recorded in this file by the small third
 commit that follows it, and is also stated in the session report. The
