@@ -31,7 +31,12 @@ there before it points at architecture.
 
 ## Branch B — resize changes nothing (model is the ceiling)
 Benchmark before building (project innovation rule: candidates first,
-cheap tests first). Candidate list: training stabilization (above),
+cheap tests first). Candidate list: training stabilization (above —
+runner built, scripts/run_pass3_branch_b.py), a deeper residual CNN
+(BUILT 2026-12-09: DeepWaferCNN in src/models.py — 3 residual stages
+32/64/128, He et al. 2016 basis; shape- and capacity-tested, screened
+only after stabilization, since depth is not the first suspect when
+the weak class rotates by seed),
 90°-rotation/flip augmentation
 (position-sensitive classes like Edge-Loc may make flips invalid — test,
 don't assume), class-balanced sampling vs class-weighted loss, focal

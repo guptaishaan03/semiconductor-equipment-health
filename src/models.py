@@ -84,8 +84,69 @@ try:
         def forward(self, x):
             return self.head(self.blocks(x).flatten(1))
 
+    class _ResBlock(nn.Module):
+        """Residual block: two 3x3 convs with a skip connection."""
+
+        def __init__(self, ch: int):
+            super().__init__()
+            self.body = nn.Sequential(
+                nn.Conv2d(ch, ch, 3, padding=1), nn.BatchNorm2d(ch), nn.ReLU(),
+                nn.Conv2d(ch, ch, 3, padding=1), nn.BatchNorm2d(ch),
+            )
+            self.act = nn.ReLU()
+
+        def forward(self, x):
+            return self.act(self.body(x) + x)
+
+    class DeepWaferCNN(nn.Module):
+        """Deeper residual CNN (Pass 3 Branch B architecture candidate).
+
+        Research basis: residual connections (He et al. 2016) let depth
+        grow without the degradation plain stacked convs hit; the wafer
+        papers in REFERENCES.md (Nakazawa & Kulkarni 2018; Wang et al.
+        2020 DC-Net) all gain from depth + multi-scale features over
+        shallow CNNs. Three stages (32/64/128 channels, two residual
+        blocks each, stride-2 downsample between stages), global average
+        pool, dropout, linear head. Same input contract as SmallWaferCNN
+        so it drops into the identical strict protocol — it is screened
+        AFTER training stabilization (Branch B order in PASS3_PLAN.md):
+        depth is not the first suspect when the weak class rotates by
+        seed.
+        """
+
+        def __init__(self, n_classes: int = 9):
+            super().__init__()
+            self.stem = nn.Sequential(
+                nn.Conv2d(1, 32, 3, padding=1), nn.BatchNorm2d(32), nn.ReLU())
+            self.stage1 = nn.Sequential(_ResBlock(32), _ResBlock(32))
+            self.down1 = nn.Sequential(
+                nn.Conv2d(32, 64, 3, stride=2, padding=1),
+                nn.BatchNorm2d(64), nn.ReLU())
+            self.stage2 = nn.Sequential(_ResBlock(64), _ResBlock(64))
+            self.down2 = nn.Sequential(
+                nn.Conv2d(64, 128, 3, stride=2, padding=1),
+                nn.BatchNorm2d(128), nn.ReLU())
+            self.stage3 = nn.Sequential(_ResBlock(128), _ResBlock(128))
+            self.pool = nn.AdaptiveAvgPool2d(1)
+            self.drop = nn.Dropout(0.1)
+            self.head = nn.Linear(128, n_classes)
+
+        def forward(self, x):
+            x = self.stage1(self.stem(x))
+            x = self.stage2(self.down1(x))
+            x = self.stage3(self.down2(x))
+            return self.head(self.drop(self.pool(x).flatten(1)))
+
 except ImportError:  # pragma: no cover — depends on environment
     TORCH_AVAILABLE = False
+
+    class DeepWaferCNN:  # type: ignore[no-redef]
+        """UNTESTED HERE — torch is not installed (see SmallWaferCNN)."""
+
+        def __init__(self, *args, **kwargs):
+            raise ImportError(
+                "DeepWaferCNN is UNTESTED in this environment: torch is "
+                "not installed. Install CPU torch (requirements.txt).")
 
     class SmallWaferCNN:  # type: ignore[no-redef]
         """UNTESTED HERE — torch is not installed in this environment.
