@@ -46,6 +46,7 @@ def resize_wafer_map_maxpool(wafer_map: np.ndarray,
     body. Nearest-neighbour resize, by contrast, samples one die per block
     and can drop a 1-2-die-wide scratch entirely — the destruction the
     Pass 2 ablation is measuring. Output values stay in {0, 1, 2}.
+    Implemented with np.maximum.reduceat (C-speed block maxima).
     """
     wafer_map = np.asarray(wafer_map)
     if wafer_map.ndim != 2:
@@ -54,12 +55,10 @@ def resize_wafer_map_maxpool(wafer_map: np.ndarray,
     in_rows, in_cols = wafer_map.shape
     row_edges = (np.arange(out_rows + 1) * in_rows) // out_rows
     col_edges = (np.arange(out_cols + 1) * in_cols) // out_cols
-    out = np.zeros((out_rows, out_cols), dtype=wafer_map.dtype)
-    for i in range(out_rows):
-        r0, r1 = row_edges[i], max(row_edges[i + 1], row_edges[i] + 1)
-        for j in range(out_cols):
-            c0, c1 = col_edges[j], max(col_edges[j + 1], col_edges[j] + 1)
-            out[i, j] = wafer_map[r0:r1, c0:c1].max()
+    row_edges[-1] = in_rows
+    col_edges[-1] = in_cols
+    out = np.maximum.reduceat(wafer_map, row_edges[:-1], axis=0)
+    out = np.maximum.reduceat(out, col_edges[:-1], axis=1)
     return out
 
 
