@@ -19,9 +19,20 @@ The fix is preprocessing, not a bigger model:
    set Pass 2 used — and flagged as the last pass allowed to tune against
    it (see the confirmation rule below).
 
+## Stability target (both branches, from the Pass 2 CNN32 diagnosis)
+The 32×32 block's weak class rotates by seed (Scratch 0.14 in seed 0,
+None 0.48 in seed 2) — training instability, not capacity. Every Pass 3
+run therefore reports, alongside macro-F1 mean ± std, the per-seed
+WORST-class recall and the seed spread; a change that raises the mean
+by widening the spread does not count as an improvement. First Branch B
+candidate is now training stabilization (inner validation split +
+early stopping, learning-rate schedule), because the evidence points
+there before it points at architecture.
+
 ## Branch B — resize changes nothing (model is the ceiling)
 Benchmark before building (project innovation rule: candidates first,
-cheap tests first). Candidate list: 90°-rotation/flip augmentation
+cheap tests first). Candidate list: training stabilization (above),
+90°-rotation/flip augmentation
 (position-sensitive classes like Edge-Loc may make flips invalid — test,
 don't assume), class-balanced sampling vs class-weighted loss, focal
 loss, longer training with a learning-rate schedule and an inner
