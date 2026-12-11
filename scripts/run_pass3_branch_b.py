@@ -80,8 +80,12 @@ def inner_val_split(y, frac=0.1, seed=VAL_SEED):
     return np.array(sorted(fit)), np.array(sorted(val))
 
 
-def train_one_seed_stable(X_tr, y_tr, X_te, seed):
-    """Branch B trainer: Pass 2 recipe + val-anchored early stopping."""
+def train_one_seed_stable(X_tr, y_tr, X_te, seed, model_factory=None):
+    """Branch B trainer: Pass 2 recipe + val-anchored early stopping.
+
+    model_factory: optional callable(n_classes) -> nn.Module, used by
+    the DeepWaferCNN screen so the ONLY change there is the model.
+    """
     import copy
 
     import torch
@@ -96,7 +100,7 @@ def train_one_seed_stable(X_tr, y_tr, X_te, seed):
     X_fit, y_fit = X_tr[fit_idx], y_tr[fit_idx]
     X_val, y_val = X_tr[val_idx], y_tr[val_idx]
 
-    model = SmallWaferCNN(n_classes=n_classes)
+    model = (model_factory or SmallWaferCNN)(n_classes=n_classes)
     counts = np.bincount(y_fit, minlength=n_classes).astype(float)
     weights = len(y_fit) / (n_classes * np.maximum(counts, 1.0))
     loss_fn = nn.CrossEntropyLoss(

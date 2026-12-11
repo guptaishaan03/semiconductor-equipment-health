@@ -33,7 +33,8 @@ import run_cnn_wm811k as rcnn  # noqa: E402  (train_one_seed, stratified_cap)
 from src.data_loading import CLASS_NAMES, load_npz  # noqa: E402
 from src.gitinfo import current_commit  # noqa: E402
 from src.metrics import evaluate  # noqa: E402
-from src.preprocess import prep_split, resize_batch_maxpool  # noqa: E402
+from src.preprocess import prep_split, resize_batch_maxpool
+from run_pass3_branch_b import train_one_seed_stable  # noqa: E402  # noqa: E402
 from src.selective import coverage_risk_curve  # noqa: E402
 from src.splits import lot_disjoint_split  # noqa: E402
 
@@ -106,8 +107,7 @@ def main() -> None:
             print(f"[P3-A] seed={seed}: already recorded "
                   f"(macro-F1={partial[str(seed)]['macro_f1']}), skipping", flush=True)
             continue
-        pred, proba = rcnn.train_one_seed(X_tr, y_tr, X_te, seed,
-                                          return_proba=True)
+        pred, proba, info = train_one_seed_stable(X_tr, y_tr, X_te, seed)
         if seed == 0:
             np.savez(ROOT / "data" / "processed" /
                      "pass3_a_seed0_probs.npz",
@@ -121,7 +121,8 @@ def main() -> None:
               f"Scratch={res['per_class_recall']['Scratch']}", flush=True)
         partial[str(seed)] = {
             "macro_f1": res["macro_f1"],
-            "recalls": [res["per_class_recall"][n] for n in CLASS_NAMES]}
+            "recalls": [res["per_class_recall"][n] for n in CLASS_NAMES],
+            "train_info": info}
         out["cnn32_maxpool_partial"] = partial
         RESULTS.write_text(json.dumps(out, indent=2))
 
@@ -133,8 +134,8 @@ def main() -> None:
     RESULTS.write_text(json.dumps(out, indent=2))
     print(f"[P3-A] CNN32-MAXPOOL: macro-F1 {m} ± {s}", flush=True)
     ledger_row("scripts/run_pass3_branch_a.py; model=SmallWaferCNN; "
-               "PASS 3 BRANCH A: identical strict protocol to Pass 2 CNN32 "
-               "(split_seed=0, cap 3000/class, FULL test), ONLY change = "
+               "PASS 3 BRANCH A: identical strict protocol + Branch B "
+               "stabilized trainer, ONLY change vs the Branch B block = "
                "MAXPOOL resize 32x32 (failed-die-preserving)",
                m, s,
                "PASS 3 Branch A verdict vs Pass 2 CNN32 NN-resize block is "
