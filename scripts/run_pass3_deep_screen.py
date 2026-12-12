@@ -78,7 +78,8 @@ def main() -> None:
     print(f"[P3-DEEP] loaded {len(data)} maps", flush=True)
     tr_all, te_all = lot_disjoint_split(list(data.lots), test_fraction=0.2,
                                         seed=SPLIT_SEED)
-    tr = np.asarray(stratified_cap(y, tr_all, CAP, rng_seed=12345))
+    rng = np.random.default_rng(12345)
+    tr = np.asarray(stratified_cap(list(tr_all), y, CAP, rng))
     te = np.asarray(te_all)
     y_tr, y_te = y[tr], y[te]
     print(f"[P3-DEEP] split seed {SPLIT_SEED}: train capped n={len(tr)}, "
